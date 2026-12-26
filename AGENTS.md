@@ -90,7 +90,7 @@ With `TAKTLOG_GCP_CREATE=yes`, it creates machines that cost money: ask the user
 - **A flush goes live only after the check of its content.** Its backup is in the bucket before that.
 - **Nothing changes the bucket before `Bucket::check`**, on the leader and after a read barrier. A list that grows with the data goes into the log in parts.
 - **The log confirms an entry only after a sync, and deletes files only after the sync of the purge position.**
-- **A change of `LogEntry`, of its effect, of a message between the nodes, of a snapshot, or of a backup needs a new format.** Increase `NEWEST_FORMAT`, and keep the code that reads and writes the older ones: a node uses the new format only when `State::format` has it. Add a sample with `tests/upgrade.rs`. `net::Hello` never changes. Before the first release, a change without a new format is permitted: then make the sample again.
+- **A change of `LogEntry`, of its effect, of a message between the nodes, of a snapshot, or of a backup needs a new format.** Increase `NEWEST_FORMAT`, and keep the code that reads and writes the older ones: a node uses the new format only when `State::format` has it. Add a sample with `tests/upgrade.rs`. `net::Hello` never changes. Each release reads the data of all releases before it, since 0.1.0.
 - **An empty disk does not take part in Raft before the cluster admits it.** An ID of a node never comes back.
 - **The name of a Parquet file has the hash of its index and footer.** Each code that writes a file uses `tail::path`. Queries read files only through `TailStore`.
 - **A merge keeps the order of the deduplication.** The rule is in `plan::divide`. All files of one flush have the same order. Run the random test of `plan` after each change.

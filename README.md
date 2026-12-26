@@ -25,10 +25,10 @@ flowchart LR
 
 Each [release](https://github.com/jochen42/taktlog/releases) has binaries for Linux (x86_64 and ARM, glibc 2.39 or newer) and macOS (ARM), with a SHA-256 checksum.
 
-The image [`jochen42/taktlog`](https://hub.docker.com/r/jochen42/taktlog) has the same binaries for `linux/amd64` and `linux/arm64`. There is only a pre-release at this time, and a pre-release does not have the tag `latest`: always name the version. This starts one node for a test, without a password:
+The image [`jochen42/taktlog`](https://hub.docker.com/r/jochen42/taktlog) has the same binaries for `linux/amd64` and `linux/arm64`. This starts one node for a test, without a password:
 
 ```sh
-docker run -d --name taktlog -p 127.0.0.1:8181:8181 -v taktlog:/var/lib/taktlog jochen42/taktlog:0.1.0-rc.1 serve \
+docker run -d --name taktlog -p 127.0.0.1:8181:8181 -v taktlog:/var/lib/taktlog jochen42/taktlog serve \
   --node-id 1 --first-members 1=127.0.0.1:8182 --without-node-secret --without-auth \
   --object-store file --bucket-dir /var/lib/taktlog/bucket
 ```
