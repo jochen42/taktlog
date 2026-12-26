@@ -74,7 +74,7 @@ arrow-schema = "57.3.0"
 assert_cmd = "2"
 async-trait = "0.1"
 axum = "0.8"
-base64 = "0.21.7"
+base64 = "0.23.0"
 bitcode = { version = "0.6.3", features = ["serde"] }
 bytes = { version = "1.11", features = ["serde"] }
 chrono = "0.4"
