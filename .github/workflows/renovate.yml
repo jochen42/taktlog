@@ -1,0 +1,37 @@
+name: Renovate
+
+on:
+  # Each hour, because a security update must not wait. renovate.json has the rules.
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [renovate.json, .github/workflows/renovate.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: renovate
+
+jobs:
+  renovate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      # Not the token of the workflow: its pull requests do not start the checks.
+      TOKEN: ${{ secrets.RENOVATE_TOKEN }}
+    steps:
+      - if: env.TOKEN == ''
+        run: echo "::warning::The secret RENOVATE_TOKEN is missing. See CONTRIBUTING.md"
+      - if: env.TOKEN != ''
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - if: env.TOKEN != ''
+        uses: renovatebot/github-action@cd01a7e29b5091242878d716318b19d554f7ee30 # v48.0.3
+        with:
+          token: ${{ env.TOKEN }}
+        env:
+          RENOVATE_REPOSITORIES: ${{ github.repository }}
+          RENOVATE_ONBOARDING: "false"
+          RENOVATE_GIT_AUTHOR: "Renovate Bot <renovate@whitesourcesoftware.com>"
