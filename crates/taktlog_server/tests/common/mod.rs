@@ -352,6 +352,8 @@ pub async fn read_rest(response: &mut reqwest::Response) -> Result<Vec<u8>, reqw
 
 /// Makes an HTTP client that does not keep connections.
 pub fn http_client() -> reqwest::Client {
+    // reqwest needs it, also without TLS.
+    let _ = tokio_rustls::rustls::crypto::ring::default_provider().install_default();
     reqwest::Client::builder()
         .pool_max_idle_per_host(0)
         .build()

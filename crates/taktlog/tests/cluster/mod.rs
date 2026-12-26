@@ -76,6 +76,13 @@ pub fn taktlog(args: &[&str]) -> Output {
     command.args(args).output().unwrap()
 }
 
+/// A client without TLS.
+fn http_client() -> Client {
+    // reqwest needs it, also without TLS.
+    let _ = tokio_rustls::rustls::crypto::ring::default_provider().install_default();
+    Client::new()
+}
+
 /// Runs a command that must succeed. Returns its output.
 pub fn run(args: &[&str]) -> String {
     let output = taktlog(args);
@@ -145,7 +152,7 @@ impl Cluster {
             nodes,
             processes: vec![None, None, None],
             token: content["token"].as_str().unwrap().to_string(),
-            client: Client::new(),
+            client: http_client(),
             flags: flags.iter().map(ToString::to_string).collect(),
             prefix: None,
             program: env!("CARGO_BIN_EXE_taktlog").into(),
