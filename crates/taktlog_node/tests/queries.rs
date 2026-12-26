@@ -322,14 +322,15 @@ async fn the_leader_answers_only_when_no_follower_can() {
     // One follower hangs: the other one gets the queries.
     cluster.network.isolate(a, Some(Fault::Hold));
     let before = leader.queries.started();
+    // A node permits one query, and its place is free only a moment after the client has the result.
     for _ in 0..5 {
-        assert_eq!(number(leader, query).await.unwrap(), 2);
+        assert_eq!(eventually(|| number(leader, query)).await, 2);
     }
     assert_eq!(leader.queries.started(), before);
     assert!(cluster.node(b).queries.started() >= 5);
 
     // The one follower is busy: the leader does not take the query.
-    let slow = leader.queries.query(sql(SLOW)).await.unwrap();
+    let slow = eventually(|| async { Ok(leader.queries.query(sql(SLOW)).await?) }).await;
     let error = leader.queries.query(sql(query)).await.unwrap_err();
     assert!(matches!(error, QueryError::Busy(_)), "{error:?}");
     assert_eq!(leader.queries.started(), before);
