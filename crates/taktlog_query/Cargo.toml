@@ -44,7 +44,7 @@ bytes.workspace = true
 datafusion.workspace = true
 futures.workspace = true
 object_store.workspace = true
-parking_lot = "0.12"
+parking_lot = "0.13"
 tokio.workspace = true
 
 [dev-dependencies]
