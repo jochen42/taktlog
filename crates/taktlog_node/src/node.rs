@@ -136,6 +136,11 @@ fn raft_config(settings: &Settings) -> anyhow::Result<Arc<Config>> {
     Ok(Arc::new(config.validate()?))
 }
 
+/// After a failed start, the next one needs the lock of the log. If Raft runs, it keeps the log.
+async fn wait_for_lock(closed: &Closed) {
+    let _ = tokio::time::timeout(Duration::from_secs(5), closed.wait()).await;
+}
+
 /// Starts the log, the connections, and Raft.
 async fn start_raft(
     settings: Settings,
@@ -145,18 +150,25 @@ async fn start_raft(
     std::fs::create_dir_all(&dir)?;
     let log = LogStore::open(&dir.join("log"), Sizes::default())?;
     let closed = log.closed();
-    let unused = load_catalog(
-        id,
-        Arc::new(InMemory::new()),
-        &Surroundings::default(),
-        CatalogLimits::none(),
-    )
-    .await?;
-    let machine = Machine::open(
-        dir,
-        State::new(unused, settings.newest_format),
-        log.reader(),
-    )?;
+    let opened = async {
+        let unused = load_catalog(
+            id,
+            Arc::new(InMemory::new()),
+            &Surroundings::default(),
+            CatalogLimits::none(),
+        )
+        .await?;
+        let state = State::new(unused, settings.newest_format);
+        anyhow::Ok(Machine::open(dir, state, log.reader())?)
+    };
+    let machine = match opened.await {
+        Ok(machine) => machine,
+        Err(error) => {
+            drop(log);
+            wait_for_lock(&closed).await;
+            return Err(error);
+        }
+    };
     let shared = Arc::clone(&machine.shared);
     let last = log.last_index();
     (shared.replayed).store(last.unwrap_or(0), Ordering::Relaxed);
@@ -205,8 +217,7 @@ async fn start_raft(
         }
         Err(error) => {
             server.stop.notify_one();
-            // The next start needs the lock of the log. If Raft runs, it keeps the log.
-            let _ = tokio::time::timeout(Duration::from_secs(5), closed.wait()).await;
+            wait_for_lock(&closed).await;
             Err(error)
         }
     }
