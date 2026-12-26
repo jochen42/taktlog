@@ -49,7 +49,7 @@ We use [Conventional Commits](https://www.conventionalcommits.org): `<type>(<sco
 Renovate makes the pull requests (`renovate.json`, `.github/workflows/renovate.yml`). It runs each hour.
 
 - A new version must be 7 days old. A security update comes at once.
-- The versions of the engine belong together: the upstream crates, DataFusion, Arrow, Parquet, `openraft`, `raft-engine`, and Rust. Renovate shows them in the issue "Dependency Dashboard", and makes a pull request only after you select one there. A security update does not wait for this.
+- The versions of the engine belong together: the upstream crates, DataFusion, Arrow, Parquet, `openraft`, `raft-engine`, `jemalloc`, and Rust. Renovate shows them in the issue "Dependency Dashboard", and makes a pull request only after you select one there. A security update does not wait for this.
 - Renovate changes only the crates that a `Cargo.toml` of taktlog names. For the other crates in `Cargo.lock`, look at the Dependabot alerts of the repository, and use `cargo update -p <crate>`.
 
 The workflow needs the secret `RENOVATE_TOKEN`: a fine-grained token for this repository only, with read and write access to contents, pull requests, issues, commit statuses, and workflows, and read access to Dependabot alerts.

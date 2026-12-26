@@ -70,7 +70,9 @@
         "object_store",
         "openraft",
         "parquet",
-        "rust"
+        "rust",
+        "tikv-jemalloc-ctl",
+        "tikv-jemallocator"
       ],
       "groupName": "engine",
       "dependencyDashboardApproval": true
