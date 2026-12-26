@@ -44,9 +44,7 @@ metric = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
 metric_exporters = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
 observability_deps = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
 parquet_file = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
-object_store_utils = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
 schema = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
-service_grpc_flight = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
 trace = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
 trace_http = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
 tracker = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
@@ -71,17 +69,13 @@ arrow-csv = "57.3.0"
 arrow-flight = { version = "57.3.0", features = ["flight-sql-experimental"] }
 arrow-json = "57.3.0"
 arrow-schema = "57.3.0"
-assert_cmd = "2"
 async-trait = "0.1"
-axum = "0.8"
 base64 = "0.23.0"
 bitcode = { version = "0.6.3", features = ["serde"] }
 bytes = { version = "1.11", features = ["serde"] }
 chrono = "0.4"
 clap = { version = "4", features = ["derive", "env"] }
-crc32fast = "1.2.0"
 datafusion = "52.5.0"
-escargot = "0.5"
 flate2 = "1.0.27"
 futures = "0.3.31"
 http = "1"
@@ -91,9 +85,7 @@ humantime = "2.1.0"
 hyper = "1"
 hyper-util = { version = "0.1", features = ["server-graceful"] }
 mime = "0.3.17"
-nix = { version = "0.32", features = ["signal"] }
 parquet = { version = "57.3.0", features = ["crc", "object_store"] }
-predicates = "3"
 prost = "0.14"
 reqwest = { version = "0.12", default-features = false, features = ["json"] }
 serde = { version = "1", features = ["derive"] }
@@ -110,7 +102,6 @@ tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 unicode-segmentation = "1.11.0"
 uuid = { version = "1", features = ["v4"] }
-sqlx = { version = "0.8.6", features = ["sqlite", "runtime-tokio"] }
 tempfile = "3"
 test-log = { version = "0.2.16", features = ["trace"] }
 tokio = { version = "1", features = ["full"] }
