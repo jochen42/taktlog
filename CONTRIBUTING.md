@@ -62,7 +62,7 @@ A tag makes a release. The version is in `Cargo.toml`, below `[workspace.package
 2. Do the test of a real upgrade (`writes_continue` in [AGENTS.md](AGENTS.md)).
 3. After the merge, make the tag on `main`: `git tag v0.2.0 && git push origin v0.2.0`.
 
-The workflow examines the version, runs all tests, builds the binaries for Linux and macOS, and makes the release with its notes. A tag such as `v0.2.0-rc.1` gives a pre-release.
+The workflow examines the version, runs all tests, builds the binaries for Linux and macOS, and makes the release with its notes. It also starts the image on both processor types, and then sends it to Docker Hub with the secret `DOCKERHUB_TOKEN`. A tag such as `v0.2.0-rc.1` gives a pre-release.
 
 ## Licence
 

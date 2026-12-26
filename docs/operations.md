@@ -82,6 +82,14 @@ TimeoutStopSec=30
 WantedBy=multi-user.target
 ```
 
+**In a container.** The image `jochen42/taktlog` has the same binary and takes the same options, also as variables `TAKTLOG_*`. Use a fixed version, not `latest`. These things are different:
+
+- It listens on `0.0.0.0:8181` and `0.0.0.0:8182`. Publish the port 8182 only for the other nodes.
+- The log is in `/var/lib/taktlog/log`. **Put a volume on `/var/lib/taktlog` that belongs to one node and stays.** A node that lost its volume needs a new ID, see "Replace a node".
+- The process has the user 65532. It must be able to write into the volume, and to read the files with the secrets.
+- The container needs at least 30 seconds to stop: `docker stop -t 30`.
+- There is no shell in the image. The command line is there: `docker exec <container> taktlog cluster status`.
+
 ## One node alone
 
 A cluster can have one member. There is no special mode: use a list with one node, for example `--first-members 1=node-1.example:8182`.
