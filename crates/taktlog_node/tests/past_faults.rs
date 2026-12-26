@@ -869,7 +869,10 @@ async fn no_node_starts_with_a_damaged_snapshot() {
     println!("{error:#}");
     let short = &good[..good.len() - 20];
     std::fs::write(&path, short).unwrap();
-    assert!(cluster.try_start(id).await.is_err());
+    // The start before gave the lock of the log back: this error comes from the snapshot too.
+    let error = cluster.try_start(id).await.err().expect("it started");
+    println!("{error:#}");
+    assert!(!format!("{error:#}").contains("lock"), "{error:#}");
     std::fs::write(&path, good).unwrap();
     cluster.start_nodes(&[id]).await;
     let rows = cluster.sql("SELECT s FROM n").await;
