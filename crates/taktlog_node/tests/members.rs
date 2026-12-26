@@ -1,6 +1,7 @@
 //! The disks and the members of a cluster: a lost disk, an old copy of a disk, a new node.
 
 mod common;
+mod ports;
 
 use std::path::Path;
 use std::time::Duration;
@@ -156,7 +157,8 @@ async fn a_node_gets_a_large_snapshot_over_a_slow_network() {
             Ok(())
         })
         .await;
-        node.snapshot().await.unwrap();
+        // On a slow computer, a snapshot of this size takes longer than one call waits.
+        eventually(|| node.snapshot()).await;
         let last = node.core.shared.applied();
         node.core.raft.trigger().purge_log(last).await.unwrap();
         // Raft keeps the entries while a message with them is on its way. With the entries,

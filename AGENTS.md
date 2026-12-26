@@ -70,6 +70,8 @@ With `TAKTLOG_GCP_CREATE=yes`, it creates machines that cost money: ask the user
 - Documents never name a project that is not public, and have no numbers or descriptions of the data of a user.
 - Commit or push only when the user asks.
 - Use Conventional Commits for each commit and for the title of each pull request: `<type>(<scope>): <text>`, for example `fix(import): refuse a bucket without a catalog`. The types are in `CONTRIBUTING.md`. `scripts/check-title.sh "<text>"` checks a text.
+- `main` is protected: each change needs a pull request with green checks. Make a branch, and never push to `main`.
+- Review a change with the skill `taktlog-review` (`.claude/skills/taktlog-review/SKILL.md`) before you open a pull request.
 - Fill in each section of `.github/pull_request_template.md` for a pull request. Do not tick a line that you did not do.
 - Ask the user before an action that costs money, for example a test in a cloud.
 - Code from upstream is permitted. Keep its licence files and headers, and add it to `NOTICE`.

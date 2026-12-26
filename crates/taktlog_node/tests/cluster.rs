@@ -1,6 +1,7 @@
 //! The basic behaviour of three nodes, with a sync for each confirmed entry.
 
 mod common;
+mod ports;
 
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};

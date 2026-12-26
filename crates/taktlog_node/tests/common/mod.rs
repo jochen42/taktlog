@@ -162,11 +162,6 @@ pub struct Cluster {
     pub nodes: Vec<Node>,
 }
 
-fn free_address() -> String {
-    let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
-    listener.local_addr().unwrap().to_string()
-}
-
 impl Cluster {
     pub async fn start() -> Self {
         Self::start_with(|_| {}).await
@@ -211,7 +206,8 @@ impl Cluster {
     /// Makes the settings and the proxy of a node.
     pub async fn prepare(&mut self, id: u64) {
         let dir = self.dir.path().join(id.to_string());
-        let mut settings = Settings::new(id, "test", &free_address(), dir);
+        let address = crate::ports::free_addresses(1)[0].to_string();
+        let mut settings = Settings::new(id, "test", &address, dir);
         settings.times = TIMES;
         settings.secret = Some(secret());
         // Most tests flush at an exact moment.

@@ -7,6 +7,7 @@
 //! machine alone: a confirmed row is there only if the disk of this machine has it.
 
 mod machines;
+mod ports;
 mod processes;
 
 use std::net::SocketAddr;

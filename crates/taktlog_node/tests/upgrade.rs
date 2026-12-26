@@ -5,6 +5,7 @@
 //! its own sample: `cargo test -p taktlog_node --test upgrade make -- --ignored`.
 
 mod common;
+mod ports;
 
 use std::collections::BTreeSet;
 use std::path::Path;

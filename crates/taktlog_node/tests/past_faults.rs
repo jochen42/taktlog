@@ -2,6 +2,7 @@
 //! taktlog. Section 15 of the design has the list, also with the faults of later phases.
 
 mod common;
+mod ports;
 
 use std::collections::BTreeSet;
 use std::fmt;
