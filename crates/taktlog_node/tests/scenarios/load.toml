@@ -1,0 +1,16 @@
+# Eight times the reference load (182 tables, one row with 30 fields every 6 s), and a backfill.
+# No faults: the numbers show the capacity of three nodes on one machine.
+name = "load"
+duration = 300
+
+[load]
+tables = 1456
+fields = 30
+interval_ms = 6000
+tables_per_request = 20
+backfill_tables = 8
+backfill_rows = 259200
+backfill_step_ms = 1000
+backfill_rows_per_request = 5000
+flush_seconds = 20
+grace_seconds = 30

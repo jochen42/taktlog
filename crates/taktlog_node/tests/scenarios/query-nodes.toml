@@ -1,0 +1,89 @@
+# Two nodes that only answer queries, and faults of them and of the leader. It is a part of
+# `cargo test`. Its numbers are not a measurement.
+name = "query-nodes"
+duration = 45
+
+[nodes]
+voters = 3
+queries = 2
+
+[load]
+tables = 20
+fields = 5
+interval_ms = 500
+tables_per_request = 5
+backfill_tables = 2
+backfill_rows = 12000
+backfill_step_ms = 1000
+backfill_rows_per_request = 500
+averages = 1
+series = 2
+field_per_line = true
+dashboard_queries = 10
+kpi_queries = 6
+flush_seconds = 2
+grace_seconds = 5
+
+[[events]]
+at = 4
+action = "kill"
+target = "query-node"
+
+[[events]]
+at = 7
+action = "start"
+
+[[events]]
+at = 10
+action = "pause"
+target = "query-node"
+
+[[events]]
+at = 13
+action = "continue"
+
+[[events]]
+at = 16
+action = "cut"
+target = "query-node"
+
+[[events]]
+at = 19
+action = "heal"
+
+[[events]]
+at = 22
+action = "hold"
+target = "query-node"
+
+[[events]]
+at = 25
+action = "heal"
+
+[[events]]
+at = 28
+action = "kill"
+target = "leader"
+
+[[events]]
+at = 29
+action = "kill"
+target = "query-node"
+
+[[events]]
+at = 30
+action = "kill"
+target = "query-node"
+
+[[events]]
+at = 34
+action = "start"
+
+[[events]]
+at = 38
+action = "stop"
+target = "query-node"
+
+[[events]]
+at = 41
+action = "start"

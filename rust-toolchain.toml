@@ -1,0 +1,4 @@
+# Same toolchain as upstream at the pinned tag.
+[toolchain]
+channel = "1.98.1"
+components = ["rustfmt", "clippy"]

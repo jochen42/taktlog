@@ -1,0 +1,92 @@
+# A short run with each kind of fault. It is a part of `cargo test`. Its numbers are not a
+# measurement.
+name = "smoke"
+duration = 53
+
+[load]
+tables = 20
+fields = 5
+interval_ms = 500
+tables_per_request = 5
+backfill_tables = 2
+backfill_rows = 12000
+backfill_step_ms = 1000
+backfill_rows_per_request = 500
+averages = 1
+series = 2
+field_per_line = true
+dashboard_queries = 10
+kpi_queries = 6
+flush_seconds = 2
+grace_seconds = 5
+
+[[events]]
+at = 4
+action = "kill"
+target = "leader"
+
+[[events]]
+at = 7
+action = "start"
+
+[[events]]
+at = 11
+action = "pause"
+target = "leader"
+
+[[events]]
+at = 14
+action = "continue"
+
+[[events]]
+at = 17
+action = "cut"
+target = "leader"
+
+[[events]]
+at = 20
+action = "heal"
+
+[[events]]
+at = 23
+action = "hold"
+target = "follower"
+
+[[events]]
+at = 26
+action = "heal"
+
+[[events]]
+at = 28
+action = "bucket-down"
+
+[[events]]
+at = 32
+action = "bucket-up"
+
+[[events]]
+at = 34
+action = "stop"
+target = "follower"
+
+[[events]]
+at = 37
+action = "start"
+
+[[events]]
+at = 40
+action = "stop"
+target = "leader"
+
+[[events]]
+at = 43
+action = "start"
+
+[[events]]
+at = 46
+action = "kill"
+target = "all"
+
+[[events]]
+at = 47
+action = "start"

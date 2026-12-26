@@ -1,0 +1,15 @@
+# The highest rate of the writes in the form of `peak`: 100 rows in a request, and one line for
+# each field. 40 clients. The speed 1 is the load of `peak`.
+name = "writes-fields"
+duration = 360
+
+[load]
+tables = 200
+series = 20
+fields = 15
+field_per_line = true
+interval_ms = 1000
+tables_per_request = 5
+speeds = [1, 2, 4, 8, 16, 32]
+flush_seconds = 60
+grace_seconds = 30

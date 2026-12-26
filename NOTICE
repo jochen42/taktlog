@@ -1,0 +1,48 @@
+taktlog is an independent project. It is derived from open source code of InfluxData.
+InfluxDB® and InfluxData® are trademarks registered by InfluxData, which is not affiliated
+with, and does not endorse, this project. These names are in this repository only to name the
+source of the code, the licence holder, and the crates that taktlog uses.
+
+The licence of taktlog is MIT, see the file LICENSE. The parts below keep their own licences.
+
+taktlog uses crates from the InfluxData repository https://github.com/influxdata/influxdb
+as git dependencies, without changes. Their licence is MIT OR Apache-2.0.
+
+taktlog uses Apache DataFusion from a fork of https://github.com/influxdata/arrow-datafusion
+with these changes, adapted to version 52.5:
+- https://github.com/apache/datafusion/pull/24686
+- https://github.com/apache/datafusion/pull/22727
+- https://github.com/apache/datafusion/pull/19635
+- corrections of casts in comparisons (idea: https://github.com/apache/datafusion/pull/22837),
+  of the range analysis, and of NOT IN with NULL.
+Its licence is Apache-2.0.
+
+third_party/parquet is the crate parquet 57.3.3 of https://github.com/apache/arrow-rs with one
+change in src/column/page.rs: the writer adds the checksum of each page. Its licence is
+Apache-2.0. The licence files are in that directory.
+
+crates/taktlog_query contains source code from the same repository at tag v3.12.3, with changes.
+The code comes from the crates influxdb3_query_executor and influxdb3_system_tables.
+Its licence is MIT OR Apache-2.0. The licence files are in that directory.
+Each ported file starts with its upstream path and a list of the removed parts.
+
+crates/taktlog_server contains source code from the same repository at tag v3.12.3, with changes.
+The code comes from the crate influxdb3_server. src/ticket.rs and src/grpc.rs follow the crate
+service_grpc_flight. Some parts come from a fork of that repository, with the same licence.
+Its licence is MIT OR Apache-2.0. The licence files are in that directory.
+Each ported file starts with its upstream path and a list of the removed and added parts.
+
+crates/taktlog contains source code from the same repository at tag v3.12.3, with changes:
+src/cli has the commands of the crates influxdb3_commands and influxdb3.
+src/admin_token.rs has the admin token file of the crate influxdb3.
+The command for a token with permissions comes from a fork of that repository,
+with the same licence.
+Its licence is MIT OR Apache-2.0. The licence files are in that directory.
+Each of these files names its source at its start.
+
+crates/taktlog_node contains source code from a fork of the same repository, with changes:
+the merge in src/flush.rs follows influxdb3_write/src/compaction.rs.
+src/validator.rs comes from the crate influxdb3_write of that repository at tag v3.12.3.
+Its licence is MIT OR Apache-2.0. The licence files are in that directory.
+src/import/reflux.rs reads the lists of reflux, a fork of the repository above with the same
+licence. Its structures follow influxdb3_write/src/shared_inventory.rs of that fork.

@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # The release runs all of these checks first.
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_INCREMENTAL: 0
+  CARGO_TERM_COLOR: always
+  CARGO_NET_GIT_FETCH_WITH_CLI: true
+
+jobs:
+  title:
+    name: Title of the pull request
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # The title becomes the commit on main.
+      - env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: scripts/check-title.sh "$TITLE"
+
+  lint:
+    name: Format, clippy, licences
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: scripts/ci-setup.sh
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - run: cargo fmt --check -p taktlog -p taktlog_node
+      - run: cargo clippy --locked -p taktlog -p taktlog_server -p taktlog_node --all-targets -- -D warnings
+      - run: python3 scripts/licenses.py
+
+  test:
+    name: Test (${{ matrix.name }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: node
+            run: >-
+              cargo test --locked -p taktlog_node --lib --bins
+              --test cluster --test members --test log_store --test network --test process
+              --test flush --test keeper --test import --test caches --test upgrade
+          - name: faults
+            run: >-
+              cargo test --locked -p taktlog_node
+              --test past_faults --test queries --test key_figures --test chaos
+          # Needs a computer without other load.
+          - name: overload
+            run: cargo test --locked -p taktlog_node --test overload -- --test-threads=1
+          - name: server
+            run: >-
+              cargo test --locked -p taktlog_query -p taktlog_server &&
+              cargo test --locked -p taktlog --bins &&
+              cargo test --locked -p taktlog --test e2e -- --test-threads=2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: scripts/ci-setup.sh
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          shared-key: test
+          save-if: ${{ github.ref == 'refs/heads/main' && matrix.name == 'server' }}
+      - run: |
+          ulimit -n 65536
+          ${{ matrix.run }}

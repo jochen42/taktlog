@@ -1,0 +1,145 @@
+[workspace]
+resolver = "3"
+members = ["crates/taktlog", "crates/taktlog_query", "crates/taktlog_server", "crates/taktlog_node"]
+exclude = ["third_party"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT"
+
+# Upstream crates come from one pinned tag of influxdata/influxdb (MIT OR Apache-2.0).
+# They are not published on crates.io. Change the tag in every line below at the same time.
+[workspace.dependencies]
+authz = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+data_types = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+datafusion_util = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+executor = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+flightsql = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+generated_types = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+influxdb3_authz = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+influxdb3_cache = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+influxdb3_catalog = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+influxdb3_client = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+influxdb-line-protocol = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+influxdb3_id = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+influxdb3_internal_api = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+influxdb3_process = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+influxdb3_shutdown = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+influxdb3_sys_events = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+influxdb3_system_tables_common = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+influxdb3_types = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+influxdb3_wal = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+influxdb3_write = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+influxdb_influxql_parser = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+iox_http_util = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+iox_query = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+iox_query_influxql = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+iox_query_influxql_rewrite = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+iox_query_params = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+iox_system_tables = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+iox_time = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+metric = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+metric_exporters = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+observability_deps = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+parquet_file = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+object_store_utils = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+schema = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+service_grpc_flight = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+trace = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+trace_http = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+tracker = { git = "https://github.com/influxdata/influxdb", tag = "v3.12.3" }
+
+object_store = { version = "0.12", features = ["aws", "gcp"] }
+
+
+taktlog_node = { path = "crates/taktlog_node" }
+taktlog_query = { path = "crates/taktlog_query" }
+taktlog_server = { path = "crates/taktlog_server" }
+
+# Raft, and the log on disk. Do not use the release 0.4.2 of raft-engine: its function
+# `Engine::sync` reports success and does nothing. No later release exists. The commit has the
+# correction. Without the default features, there is no script engine in the tree.
+openraft = { version = "=0.10.2", default-features = false, features = ["serde", "tokio-rt"] }
+raft-engine = { git = "https://github.com/tikv/raft-engine", rev = "37bb8d8e72c47b94d9c893168e24a8b11614e1bf", default-features = false, features = ["internals"] }
+
+anyhow = "1"
+arrow = { version = "57.3.0", features = ["prettyprint", "chrono-tz"] }
+arrow-array = "57.3.0"
+arrow-csv = "57.3.0"
+arrow-flight = { version = "57.3.0", features = ["flight-sql-experimental"] }
+arrow-json = "57.3.0"
+arrow-schema = "57.3.0"
+assert_cmd = "2"
+async-trait = "0.1"
+axum = "0.8"
+base64 = "0.21.7"
+bitcode = { version = "0.6.3", features = ["serde"] }
+bytes = { version = "1.11", features = ["serde"] }
+chrono = "0.4"
+clap = { version = "4", features = ["derive", "env"] }
+crc32fast = "1.2.0"
+datafusion = "52.5.0"
+escargot = "0.5"
+flate2 = "1.0.27"
+futures = "0.3.31"
+http = "1"
+http-body = "1"
+http-body-util = "0.1"
+humantime = "2.1.0"
+hyper = "1"
+hyper-util = { version = "0.1", features = ["server-graceful"] }
+mime = "0.3.17"
+nix = { version = "0.30", features = ["signal"] }
+parquet = { version = "57.3.0", features = ["crc", "object_store"] }
+predicates = "3"
+prost = "0.14"
+reqwest = { version = "0.12", default-features = false, features = ["json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+serde_urlencoded = "0.7.0"
+thiserror = "2"
+tikv-jemallocator = "0.5"
+tikv-jemalloc-ctl = { version = "0.5.4", features = ["use_std"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12", "logging"] }
+tokio-util = "0.7"
+tonic = "0.14"
+tower = "0.5"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+unicode-segmentation = "1.11.0"
+uuid = { version = "1", features = ["v4"] }
+sqlx = { version = "0.8.6", features = ["sqlite", "runtime-tokio"] }
+tempfile = "3"
+test-log = { version = "0.2.16", features = ["trace"] }
+tokio = { version = "1", features = ["full"] }
+
+[profile.release]
+lto = "fat"
+
+# For measurements. The link of `release` needs 15 minutes.
+[profile.measure]
+inherits = "release"
+lto = false
+debug = false
+
+# Small build outputs: the dependency tree is large.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+# The upstream workspace patches these crates. A patch applies only in the root workspace,
+# so taktlog repeats the same revisions. Keep them equal to upstream's Cargo.toml at the pinned tag.
+# Upstream also patches datafusion-proto; add it here when a crate in the build starts to use it.
+[patch.crates-io]
+# With a checksum for each page. See NOTICE.
+parquet = { path = "third_party/parquet" }
+object_store = { git = "https://github.com/influxdata/arrow-rs-object-store.git", rev = "36cca19484f8a7da8a7bbfb3410135791c8e929e" }
+datafusion = { git = "https://github.com/jochen42/arrow-datafusion.git", rev = "8a007d3ca6c0c9dd4475935b6cdc9499493ee590" }
+datafusion-common = { git = "https://github.com/jochen42/arrow-datafusion.git", rev = "8a007d3ca6c0c9dd4475935b6cdc9499493ee590" }
+datafusion-execution = { git = "https://github.com/jochen42/arrow-datafusion.git", rev = "8a007d3ca6c0c9dd4475935b6cdc9499493ee590" }
+datafusion-expr = { git = "https://github.com/jochen42/arrow-datafusion.git", rev = "8a007d3ca6c0c9dd4475935b6cdc9499493ee590" }
+datafusion-sql = { git = "https://github.com/jochen42/arrow-datafusion.git", rev = "8a007d3ca6c0c9dd4475935b6cdc9499493ee590" }

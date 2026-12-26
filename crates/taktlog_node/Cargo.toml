@@ -1,0 +1,67 @@
+[package]
+name = "taktlog_node"
+description = "A node of taktlog: Raft, the buffer, the flush to Parquet, and the queries."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "taktlog-test-node"
+path = "src/bin/test_node.rs"
+
+[dependencies]
+taktlog_query.workspace = true
+anyhow.workspace = true
+arrow.workspace = true
+async-trait.workspace = true
+bitcode.workspace = true
+bytes.workspace = true
+chrono.workspace = true
+data_types.workspace = true
+datafusion.workspace = true
+executor.workspace = true
+flightsql.workspace = true
+indexmap = "2.11"
+influxdb-line-protocol.workspace = true
+influxdb_influxql_parser.workspace = true
+futures.workspace = true
+influxdb3_cache.workspace = true
+influxdb3_catalog.workspace = true
+influxdb3_id.workspace = true
+influxdb3_internal_api.workspace = true
+influxdb3_sys_events.workspace = true
+influxdb3_types.workspace = true
+influxdb3_wal.workspace = true
+influxdb3_write.workspace = true
+iox_query.workspace = true
+iox_query_influxql_rewrite.workspace = true
+iox_query_params.workspace = true
+iox_time.workspace = true
+metric.workspace = true
+object_store.workspace = true
+openraft.workspace = true
+parking_lot = "0.12"
+parquet.workspace = true
+parquet_file.workspace = true
+raft-engine.workspace = true
+rustc-hash = "2.0"
+schema.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.10"
+snow = { version = "0.10", features = ["ring-accelerated"] }
+thiserror.workspace = true
+tikv-jemalloc-ctl.workspace = true
+tikv-jemallocator.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true
+xxhash-rust = { version = "0.8", features = ["xxh3"] }
+
+[dev-dependencies]
+flate2 = "1.1"
+tar = "0.4"
+tempfile.workspace = true
+toml = "0.9"

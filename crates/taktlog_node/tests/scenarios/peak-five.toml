@@ -1,0 +1,50 @@
+# As `peak`, with two times the dashboards and key figures, and with
+# five nodes with a vote. For 30 seconds, two of them do not run.
+name = "peak-five"
+duration = 420
+
+[nodes]
+voters = 5
+
+[load]
+tables = 200
+series = 20
+fields = 15
+field_per_line = true
+interval_ms = 1000
+tables_per_request = 5
+backfill_tables = 4
+backfill_rows = 604800
+backfill_step_ms = 1000
+backfill_rows_per_request = 5000
+backfill_pause_ms = 100
+dashboard_queries = 400
+kpi_queries = 20
+most_behind_seconds = 5
+flush_seconds = 60
+grace_seconds = 30
+# For nodes with 8 processors.
+query_threads = 6
+
+[[events]]
+at = 150
+action = "kill"
+target = "leader"
+
+[[events]]
+at = 180
+action = "kill"
+target = "follower"
+
+[[events]]
+at = 210
+action = "start"
+
+[[events]]
+at = 290
+action = "kill"
+target = "follower"
+
+[[events]]
+at = 350
+action = "start"

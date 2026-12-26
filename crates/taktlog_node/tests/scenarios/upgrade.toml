@@ -1,0 +1,58 @@
+# An upgrade of one node after the other, with load. A kill and a hang come while the cluster has
+# nodes of two builds. It is a part of `cargo test`.
+name = "upgrade"
+duration = 44
+
+[load]
+tables = 20
+fields = 5
+interval_ms = 500
+tables_per_request = 5
+backfill_tables = 2
+backfill_rows = 12000
+backfill_step_ms = 1000
+backfill_rows_per_request = 500
+flush_seconds = 2
+grace_seconds = 5
+
+[[events]]
+at = 5
+action = "upgrade"
+target = "follower"
+
+[[events]]
+at = 10
+action = "kill"
+target = "leader"
+
+[[events]]
+at = 13
+action = "start"
+
+[[events]]
+at = 18
+action = "upgrade"
+target = "follower"
+
+[[events]]
+at = 23
+action = "hold"
+target = "leader"
+
+[[events]]
+at = 26
+action = "heal"
+
+[[events]]
+at = 30
+action = "upgrade"
+target = "all"
+
+[[events]]
+at = 37
+action = "kill"
+target = "leader"
+
+[[events]]
+at = 40
+action = "start"

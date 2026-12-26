@@ -1,0 +1,57 @@
+# Contributing to taktlog
+
+Thank you for your help. For a large change, open an issue first, so that we can agree on the design before you write the code.
+
+## Build and test
+
+You need Rust (`rust-toolchain.toml` has the version), `clang`, `cmake`, `protoc`, and Python 3. On Ubuntu:
+
+```sh
+sudo apt-get install build-essential clang libclang-dev cmake pkg-config libssl-dev protobuf-compiler python3-dev
+```
+
+The first build compiles DataFusion and needs approximately 25 GiB of disk space with all tests. These are the checks of a pull request:
+
+```sh
+cargo fmt --check -p taktlog -p taktlog_node
+cargo clippy -p taktlog -p taktlog_server -p taktlog_node --all-targets -- -D warnings
+cargo test -p taktlog_node
+cargo test -p taktlog_query -p taktlog_server
+cargo test -p taktlog --test e2e -- --test-threads=3
+python3 scripts/licenses.py
+```
+
+[AGENTS.md](AGENTS.md) has more commands, and the rules of the architecture. They are for people too. Read them before you change `crates/taktlog_node`.
+
+## Commits and pull requests
+
+We use [Conventional Commits](https://www.conventionalcommits.org): `<type>(<scope>): <text>`. The scope is optional.
+
+| Type | Use |
+|---|---|
+| `feat` | A new function |
+| `fix` | A correction of a fault |
+| `perf` | The same result, faster or with less memory |
+| `refactor`, `test`, `docs` | No change for a user |
+| `build`, `ci`, `chore` | Dependencies, workflows, other work |
+| `revert` | Takes back an earlier commit |
+
+- An incompatible change has a `!` before the colon, and a line `BREAKING CHANGE: <text>` that says what an operator must do.
+- Write the text as an instruction and with a small first letter: `fix(import): refuse a bucket without a catalog`.
+- **The title of the pull request must have this form too.** It becomes the commit on `main`, because we squash pull requests. A check examines it.
+- One pull request has one subject. Each correction of a fault has a test that fails without it.
+- Write code comments and documents in simple English, with short sentences.
+
+## Releases
+
+A tag makes a release. The version is in `Cargo.toml`, below `[workspace.package]`:
+
+1. Change the version in a pull request, for example `chore: release 0.2.0`. Run `cargo check` so that `Cargo.lock` has it too.
+2. Do the test of a real upgrade (`writes_continue` in [AGENTS.md](AGENTS.md)).
+3. After the merge, make the tag on `main`: `git tag v0.2.0 && git push origin v0.2.0`.
+
+The workflow examines the version, runs all tests, builds the binaries for Linux and macOS, and makes the release with its notes. A tag such as `v0.2.0-rc.1` gives a pre-release.
+
+## Licence
+
+Your contribution gets the [MIT licence](LICENSE). Send only code that you wrote, or that has a licence that permits this. Name the source of code from others in [NOTICE](NOTICE). Code with the GPL, the LGPL, or the AGPL is not possible.

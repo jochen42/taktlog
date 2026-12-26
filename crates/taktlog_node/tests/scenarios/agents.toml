@@ -1,0 +1,43 @@
+# A short run with the agents of `tests/machines` on this computer. It is a part of `cargo test`.
+# An agent cannot change the network of a developer computer: thus there is no such event here.
+name = "agents"
+duration = 24
+
+[load]
+tables = 20
+fields = 5
+interval_ms = 500
+tables_per_request = 5
+backfill_tables = 2
+backfill_rows = 12000
+backfill_step_ms = 1000
+backfill_rows_per_request = 500
+flush_seconds = 2
+grace_seconds = 5
+
+[[events]]
+at = 5
+action = "kill"
+target = "leader"
+
+[[events]]
+at = 8
+action = "start"
+
+[[events]]
+at = 12
+action = "pause"
+target = "leader"
+
+[[events]]
+at = 15
+action = "continue"
+
+[[events]]
+at = 18
+action = "stop"
+target = "follower"
+
+[[events]]
+at = 20
+action = "start"

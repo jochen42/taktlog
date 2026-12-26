@@ -1,0 +1,42 @@
+# A high load at a fixed speed, and the loss of a node: 60,000 lines with one field each, and 200
+# queries of dashboards and 10 of key figures, in each second. The writers must be in time again at the end.
+name = "peak"
+duration = 420
+
+[load]
+tables = 200
+series = 20
+fields = 15
+field_per_line = true
+interval_ms = 1000
+tables_per_request = 5
+backfill_tables = 4
+backfill_rows = 604800
+backfill_step_ms = 1000
+backfill_rows_per_request = 5000
+backfill_pause_ms = 100
+dashboard_queries = 200
+kpi_queries = 10
+most_behind_seconds = 5
+flush_seconds = 60
+grace_seconds = 30
+# For nodes with 8 processors: one follower must answer all queries after the loss of a node.
+query_threads = 6
+
+[[events]]
+at = 150
+action = "kill"
+target = "leader"
+
+[[events]]
+at = 210
+action = "start"
+
+[[events]]
+at = 290
+action = "kill"
+target = "follower"
+
+[[events]]
+at = 350
+action = "start"

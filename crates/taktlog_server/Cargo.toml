@@ -1,0 +1,77 @@
+[package]
+name = "taktlog_server"
+description = "The HTTP and FlightSQL server of taktlog. This crate is a port of one upstream crate."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+# This crate contains code from influxdata/influxdb, tag v3.12.3 (MIT OR Apache-2.0).
+# The licence files are in this directory. Each ported file names its upstream path.
+
+[dependencies]
+taktlog_node.workspace = true
+
+# Upstream crates
+authz.workspace = true
+datafusion_util.workspace = true
+flightsql.workspace = true
+generated_types.workspace = true
+influxdb3_authz.workspace = true
+influxdb3_cache.workspace = true
+influxdb3_catalog.workspace = true
+influxdb3_id.workspace = true
+influxdb3_process.workspace = true
+influxdb3_types.workspace = true
+influxdb3_wal.workspace = true
+influxdb3_write.workspace = true
+iox_http_util.workspace = true
+iox_query_params.workspace = true
+iox_time.workspace = true
+metric.workspace = true
+metric_exporters.workspace = true
+observability_deps.workspace = true
+trace.workspace = true
+trace_http.workspace = true
+
+# crates.io crates
+arrow.workspace = true
+arrow-csv.workspace = true
+arrow-flight.workspace = true
+arrow-json.workspace = true
+arrow-schema.workspace = true
+async-trait.workspace = true
+base64.workspace = true
+bytes.workspace = true
+chrono.workspace = true
+datafusion.workspace = true
+flate2.workspace = true
+futures.workspace = true
+http.workspace = true
+http-body.workspace = true
+http-body-util.workspace = true
+humantime.workspace = true
+hyper = { workspace = true, features = ["http1", "http2", "server"] }
+hyper-util = { workspace = true, features = ["http1", "http2", "server-auto", "tokio"] }
+mime.workspace = true
+prost.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_urlencoded.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-rustls.workspace = true
+tokio-util.workspace = true
+tonic.workspace = true
+tower.workspace = true
+unicode-segmentation.workspace = true
+uuid = { workspace = true, features = ["v7"] }
+
+[dev-dependencies]
+anyhow.workspace = true
+arrow-array.workspace = true
+hyper-util = { workspace = true, features = ["client-legacy"] }
+object_store.workspace = true
+reqwest.workspace = true
+tempfile.workspace = true
+tracing-subscriber.workspace = true

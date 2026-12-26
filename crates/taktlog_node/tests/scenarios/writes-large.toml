@@ -1,0 +1,14 @@
+# The highest rate of the writes: 1,000 rows in a request, and one line for each row. 40 clients.
+name = "writes-large"
+duration = 300
+
+[load]
+tables = 200
+series = 200
+fields = 15
+field_per_line = false
+interval_ms = 1000
+tables_per_request = 5
+speeds = [2, 4, 8, 16, 32]
+flush_seconds = 60
+grace_seconds = 30

@@ -1,0 +1,18 @@
+# A year of data with one row in each second, and queries that calculate averages of it. A longer
+# range has longer steps, as in a dashboard. The live tables get a row in each second too.
+name = "history"
+duration = 600
+
+[load]
+tables = 200
+fields = 14
+interval_ms = 1000
+tables_per_request = 20
+backfill_tables = 1
+backfill_rows = 31536000
+backfill_step_ms = 1000
+backfill_rows_per_request = 20000
+backfill_pause_ms = 100
+averages = 3
+flush_seconds = 20
+grace_seconds = 30

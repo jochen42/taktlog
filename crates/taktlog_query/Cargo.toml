@@ -1,0 +1,58 @@
+[package]
+name = "taktlog_query"
+description = "The query executor and the system tables of taktlog. This crate is a port of two upstream crates."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+# This crate contains code from influxdata/influxdb, tag v3.12.3 (MIT OR Apache-2.0).
+# The licence files are in this directory. Each ported file names its upstream path.
+
+[dependencies]
+# Upstream crates
+data_types.workspace = true
+executor.workspace = true
+datafusion_util.workspace = true
+flightsql.workspace = true
+influxdb3_authz.workspace = true
+influxdb3_cache.workspace = true
+influxdb3_catalog.workspace = true
+influxdb3_id.workspace = true
+influxdb3_internal_api.workspace = true
+influxdb3_sys_events.workspace = true
+influxdb3_system_tables_common.workspace = true
+influxdb3_write.workspace = true
+influxdb_influxql_parser.workspace = true
+iox_query.workspace = true
+iox_query_influxql.workspace = true
+iox_query_params.workspace = true
+iox_system_tables.workspace = true
+iox_time.workspace = true
+metric.workspace = true
+observability_deps.workspace = true
+trace.workspace = true
+trace_http.workspace = true
+tracker.workspace = true
+
+# crates.io crates
+arrow.workspace = true
+arrow-array.workspace = true
+arrow-schema.workspace = true
+async-trait.workspace = true
+bytes.workspace = true
+datafusion.workspace = true
+futures.workspace = true
+object_store.workspace = true
+parking_lot = "0.12"
+tokio.workspace = true
+
+[dev-dependencies]
+influxdb3_shutdown.workspace = true
+influxdb3_types.workspace = true
+influxdb3_wal.workspace = true
+iox_query_influxql_rewrite.workspace = true
+# With its checksums, as in the product: a test compares the size of the files.
+parquet.workspace = true
+parquet_file.workspace = true
+test-log.workspace = true

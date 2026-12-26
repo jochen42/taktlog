@@ -1,0 +1,131 @@
+# Ten minutes with eight times the reference load, a backfill, and 26 events. Some faults are
+# at the same time.
+name = "long-chaos"
+duration = 600
+
+[load]
+tables = 1456
+fields = 30
+interval_ms = 6000
+tables_per_request = 20
+backfill_tables = 8
+backfill_rows = 1000000
+backfill_step_ms = 250
+backfill_rows_per_request = 2000
+flush_seconds = 20
+grace_seconds = 30
+
+[[events]]
+at = 15
+action = "kill"
+target = "leader"
+
+[[events]]
+at = 30
+action = "start"
+
+[[events]]
+at = 50
+action = "pause"
+target = "leader"
+
+[[events]]
+at = 65
+action = "continue"
+
+[[events]]
+at = 80
+action = "cut"
+target = "leader"
+
+[[events]]
+at = 100
+action = "heal"
+
+[[events]]
+at = 120
+action = "hold"
+target = "follower"
+
+[[events]]
+at = 150
+action = "heal"
+
+[[events]]
+at = 165
+action = "bucket-down"
+
+[[events]]
+at = 210
+action = "bucket-up"
+
+[[events]]
+at = 225
+action = "stop"
+target = "leader"
+
+[[events]]
+at = 240
+action = "start"
+
+[[events]]
+at = 260
+action = "kill"
+target = "follower"
+
+[[events]]
+at = 350
+action = "start"
+
+[[events]]
+at = 380
+action = "kill"
+target = "all"
+
+[[events]]
+at = 387
+action = "start"
+
+[[events]]
+at = 410
+action = "pause"
+target = "follower"
+
+[[events]]
+at = 440
+action = "continue"
+
+[[events]]
+at = 460
+action = "bucket-down"
+
+[[events]]
+at = 465
+action = "kill"
+target = "leader"
+
+[[events]]
+at = 480
+action = "start"
+
+[[events]]
+at = 495
+action = "bucket-up"
+
+[[events]]
+at = 515
+action = "hold"
+target = "leader"
+
+[[events]]
+at = 530
+action = "heal"
+
+[[events]]
+at = 545
+action = "stop"
+target = "all"
+
+[[events]]
+at = 550
+action = "start"
