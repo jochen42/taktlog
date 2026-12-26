@@ -88,14 +88,21 @@ impl ConnectionArgs {
         method: reqwest::Method,
         path: &str,
     ) -> anyhow::Result<reqwest::RequestBuilder> {
+        // An error says that there is one already.
+        let _ = tokio_rustls::rustls::crypto::ring::default_provider().install_default();
         let mut http = reqwest::Client::builder().danger_accept_invalid_certs(self.tls_no_verify);
         if let Some(path) = &self.ca_cert {
             let cert = std::fs::read(path)?;
-            http = http.add_root_certificate(if path.extension().is_some_and(|e| e == "der") {
+            // Not in addition to the certificates of the system: macOS then has its own rules
+            // for the certificate of the node.
+            http = http.tls_certs_only([if path.extension().is_some_and(|e| e == "der") {
                 reqwest::Certificate::from_der(&cert)?
             } else {
                 reqwest::Certificate::from_pem(&cert)?
-            });
+            }]);
+        } else if self.host_url.starts_with("http:") {
+            // Without this, a system that has no certificates gives an error, also without TLS.
+            http = http.tls_certs_only([]);
         }
         let url = format!("{}{path}", self.host_url.trim_end_matches('/'));
         let request = http.build()?.request(method, url);

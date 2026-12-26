@@ -23,12 +23,14 @@ iox_time.workspace = true
 metric.workspace = true
 object_store.workspace = true
 openraft.workspace = true
-reqwest = { workspace = true, features = ["rustls-tls"] }
+# The feature `rustls` adds a second library for cryptography. We use the one of the server.
+reqwest = { workspace = true, features = ["rustls-no-provider"] }
 serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true
 tikv-jemallocator.workspace = true
 tokio.workspace = true
+tokio-rustls.workspace = true
 tokio-util.workspace = true
 trace_http.workspace = true
 tracing.workspace = true
@@ -38,5 +40,6 @@ tracing-subscriber.workspace = true
 arrow-flight.workspace = true
 arrow.workspace = true
 rcgen = "0.14"
+reqwest = { workspace = true, features = ["query"] }
 tempfile.workspace = true
 tonic.workspace = true

@@ -466,7 +466,7 @@ async fn with_a_certificate_the_api_answers_only_with_tls() {
         cluster.start_node(node);
     }
     let client = Client::builder()
-        .add_root_certificate(reqwest::Certificate::from_pem(pem.as_bytes()).unwrap())
+        .tls_certs_only([reqwest::Certificate::from_pem(pem.as_bytes()).unwrap()])
         .build()
         .unwrap();
     let host = format!("https://{}", cluster.api[0]);
@@ -480,16 +480,30 @@ async fn with_a_certificate_the_api_answers_only_with_tls() {
     let query = ["query", "-d", "db", "--format", "json", "SELECT n FROM cpu"];
     let rows: Value = serde_json::from_str(&run(&with(&query))).unwrap();
     assert_eq!(rows, json!([{"n": 7}]));
+    // The command line has two HTTP clients. This command uses the other one.
+    run(&with(&["cluster", "status"]));
     // The command line does not trust an unknown certificate.
-    let unknown = [
-        "show",
-        "databases",
-        "--host",
-        &host,
-        "--token",
-        &cluster.token,
-    ];
-    assert!(!taktlog(&unknown).status.success());
+    let unknown = &access[..4];
+    for command in [["show", "databases"], ["cluster", "status"]] {
+        assert!(!taktlog(&[&command, unknown].concat()).status.success());
+        run(&[&command, unknown, &["--tls-no-verify"]].concat());
+    }
+}
+
+/// A small container has no certificates. A connection without TLS does not need them.
+#[tokio::test]
+async fn without_tls_the_command_line_needs_no_certificates_of_the_system() {
+    let cluster = Cluster::start(&[]).await;
+    let host = format!("http://{}", cluster.api[0]);
+    let output = std::process::Command::new(env!("CARGO_BIN_EXE_taktlog"))
+        .args(["cluster", "status", "--host", &host])
+        .args(["--token", &cluster.token])
+        .env("SSL_CERT_FILE", cluster.path("no-file"))
+        .env("SSL_CERT_DIR", cluster.path("no-directory"))
+        .output()
+        .unwrap();
+    let error = String::from_utf8_lossy(&output.stderr);
+    assert!(output.status.success(), "{error}");
 }
 
 #[tokio::test(flavor = "multi_thread")]

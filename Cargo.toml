@@ -87,7 +87,7 @@ hyper-util = { version = "0.1", features = ["server-graceful"] }
 mime = "0.3.17"
 parquet = { version = "57.3.0", features = ["crc", "object_store"] }
 prost = "0.14"
-reqwest = { version = "0.12", default-features = false, features = ["json"] }
+reqwest = { version = "0.13", default-features = false, features = ["json"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["raw_value"] }
 serde_urlencoded = "0.7.0"

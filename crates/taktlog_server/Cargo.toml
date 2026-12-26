@@ -72,6 +72,6 @@ anyhow.workspace = true
 arrow-array.workspace = true
 hyper-util = { workspace = true, features = ["client-legacy"] }
 object_store.workspace = true
-reqwest.workspace = true
+reqwest = { workspace = true, features = ["query"] }
 tempfile.workspace = true
 tracing-subscriber.workspace = true
