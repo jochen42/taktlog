@@ -1,0 +1,100 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "semanticCommits": "enabled",
+  "timezone": "Europe/Berlin",
+  "labels": [
+    "dependencies"
+  ],
+  "ignorePaths": [
+    "third_party/**"
+  ],
+  "minimumReleaseAge": "7 days",
+  "internalChecksFilter": "strict",
+  "prConcurrentLimit": 5,
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "minimumReleaseAge": null,
+    "schedule": [],
+    "dependencyDashboardApproval": false,
+    "prConcurrentLimit": 0,
+    "prHourlyLimit": 0,
+    "labels": [
+      "dependencies",
+      "security"
+    ]
+  },
+  "packageRules": [
+    {
+      "description": "Compatible updates come in one pull request",
+      "matchManagers": [
+        "cargo"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "matchCurrentVersion": "!/^0/",
+      "groupName": "compatible crates"
+    },
+    {
+      "description": "Compatible updates of crates before 1.0",
+      "matchManagers": [
+        "cargo"
+      ],
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "matchCurrentVersion": "/^0/",
+      "groupName": "compatible crates"
+    },
+    {
+      "description": "Actions come in one pull request",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "groupName": "GitHub Actions"
+    },
+    {
+      "description": "These versions belong to the upstream tag and to our patches (see Cargo.toml and AGENTS.md). The dashboard shows them, and a person starts the update. A security update does not wait for that.",
+      "matchManagers": [
+        "cargo",
+        "rust-toolchain"
+      ],
+      "matchPackageNames": [
+        "/^arrow(-.*)?$/",
+        "/^datafusion(-.*)?$/",
+        "object_store",
+        "openraft",
+        "parquet",
+        "rust"
+      ],
+      "groupName": "engine",
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "The git dependencies of the engine",
+      "matchManagers": [
+        "cargo"
+      ],
+      "matchDatasources": [
+        "git-tags",
+        "git-refs",
+        "github-tags"
+      ],
+      "groupName": "engine",
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "A new image of the runner changes the oldest system on which the binaries run",
+      "matchDatasources": [
+        "github-runners"
+      ],
+      "groupName": "runner images",
+      "dependencyDashboardApproval": true
+    }
+  ]
+}
