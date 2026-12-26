@@ -1522,7 +1522,7 @@ dependencies = [
  "schema",
  "serde",
  "serde_json",
- "sha2 0.11.0",
+ "sha2 0.11.3",
  "siphasher",
  "snafu",
  "sqlx",
@@ -2177,7 +2177,7 @@ dependencies = [
  "ipnet",
  "log",
  "rand 0.10.2",
- "reqwest 0.13.4",
+ "reqwest 0.13.5",
  "rustls",
  "siphasher",
  "tokio",
@@ -3923,7 +3923,7 @@ source = "git+https://github.com/influxdata/influxdb?tag=v3.12.3#51f4ac865b8670e
 dependencies = [
  "datafusion-udf-wasm-host",
  "datafusion-udf-wasm-query",
- "sha2 0.11.0",
+ "sha2 0.11.3",
  "ureq",
 ]
 
@@ -5855,11 +5855,11 @@ dependencies = [
 
 [[package]]
 name = "reqwest"
-version = "0.13.4"
+version = "0.13.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "219c5811de6525e5416c7d5d53bb656d3afdbc6c5af816e0802bcfa42dbdc1c3"
+checksum = "16a1cfa75cc186dd73d5818e510e042e40927bccc9c236b061cea97e1eb08029"
 dependencies = [
- "base64 0.22.1",
+ "base64 0.23.1",
  "bytes",
  "futures-core",
  "futures-util",
@@ -6341,9 +6341,9 @@ dependencies = [
 
 [[package]]
 name = "sha2"
-version = "0.11.0"
+version = "0.11.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "446ba717509524cb3f22f17ecc096f10f4822d76ab5c0b9822c5f9c284e825f4"
+checksum = "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
 dependencies = [
  "cfg-if",
  "cpufeatures 0.3.0",
@@ -6479,7 +6479,7 @@ dependencies = [
  "p256",
  "ring",
  "rustc_version",
- "sha2 0.11.0",
+ "sha2 0.11.3",
  "subtle",
 ]
 
@@ -6905,7 +6905,7 @@ dependencies = [
  "object_store",
  "openraft",
  "rcgen",
- "reqwest 0.13.4",
+ "reqwest 0.13.5",
  "serde",
  "serde_json",
  "taktlog_node",
@@ -6964,7 +6964,7 @@ dependencies = [
  "schema",
  "serde",
  "serde_json",
- "sha2 0.11.0",
+ "sha2 0.11.3",
  "snow",
  "taktlog_query",
  "tar",
@@ -7071,7 +7071,7 @@ dependencies = [
  "object_store",
  "observability_deps",
  "prost",
- "reqwest 0.13.4",
+ "reqwest 0.13.5",
  "serde",
  "serde_json",
  "serde_urlencoded",
@@ -7114,7 +7114,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.4.2",
+ "getrandom 0.3.4",
  "once_cell",
  "rustix",
  "windows-sys 0.61.2",
@@ -8371,7 +8371,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.48.0",
 ]
 
 [[package]]
