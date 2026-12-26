@@ -1326,7 +1326,7 @@ dependencies = [
  "bitflags 2.11.1",
  "crossterm_winapi",
  "document-features",
- "parking_lot",
+ "parking_lot 0.12.5",
  "rustix",
  "winapi",
 ]
@@ -1491,9 +1491,9 @@ dependencies = [
  "cfg-if",
  "crossbeam-utils",
  "hashbrown 0.14.5",
- "lock_api",
+ "lock_api 0.4.14",
  "once_cell",
- "parking_lot_core",
+ "parking_lot_core 0.9.12",
 ]
 
 [[package]]
@@ -1573,7 +1573,7 @@ dependencies = [
  "liblzma",
  "log",
  "object_store",
- "parking_lot",
+ "parking_lot 0.12.5",
  "parquet",
  "rand 0.9.4",
  "regex",
@@ -1605,7 +1605,7 @@ dependencies = [
  "itertools 0.14.0",
  "log",
  "object_store",
- "parking_lot",
+ "parking_lot 0.12.5",
  "tokio",
 ]
 
@@ -1788,7 +1788,7 @@ dependencies = [
  "itertools 0.14.0",
  "log",
  "object_store",
- "parking_lot",
+ "parking_lot 0.12.5",
  "parquet",
  "tokio",
 ]
@@ -1812,7 +1812,7 @@ dependencies = [
  "futures",
  "log",
  "object_store",
- "parking_lot",
+ "parking_lot 0.12.5",
  "rand 0.9.4",
  "tempfile",
  "url",
@@ -1946,7 +1946,7 @@ dependencies = [
  "datafusion-common",
  "datafusion-expr",
  "datafusion-physical-plan",
- "parking_lot",
+ "parking_lot 0.12.5",
  "paste",
 ]
 
@@ -2021,7 +2021,7 @@ dependencies = [
  "hashbrown 0.16.1",
  "indexmap 2.15.0",
  "itertools 0.14.0",
- "parking_lot",
+ "parking_lot 0.12.5",
  "paste",
  "petgraph",
  "recursive",
@@ -2055,7 +2055,7 @@ dependencies = [
  "hashbrown 0.16.1",
  "indexmap 2.15.0",
  "itertools 0.14.0",
- "parking_lot",
+ "parking_lot 0.12.5",
 ]
 
 [[package]]
@@ -2101,7 +2101,7 @@ dependencies = [
  "indexmap 2.15.0",
  "itertools 0.14.0",
  "log",
- "parking_lot",
+ "parking_lot 0.12.5",
  "pin-project-lite",
  "tokio",
 ]
@@ -2132,7 +2132,7 @@ dependencies = [
  "datafusion-execution",
  "datafusion-expr",
  "datafusion-physical-plan",
- "parking_lot",
+ "parking_lot 0.12.5",
 ]
 
 [[package]]
@@ -2509,7 +2509,7 @@ source = "git+https://github.com/influxdata/influxdb?tag=v3.12.3#51f4ac865b8670e
 dependencies = [
  "futures",
  "metric",
- "parking_lot",
+ "parking_lot 0.12.5",
  "snafu",
  "tokio",
  "tokio_metrics_bridge",
@@ -2720,8 +2720,8 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1d930c203dd0b6ff06e0201a4a2fe9149b43c684fd4420555b26d21b1a02956f"
 dependencies = [
  "futures-core",
- "lock_api",
- "parking_lot",
+ "lock_api 0.4.14",
+ "parking_lot 0.12.5",
 ]
 
 [[package]]
@@ -3408,7 +3408,7 @@ dependencies = [
  "metric",
  "object_store",
  "observability_deps",
- "parking_lot",
+ "parking_lot 0.12.5",
  "schema",
  "serde",
  "thiserror 1.0.69",
@@ -3454,7 +3454,7 @@ dependencies = [
  "object_store",
  "object_store_utils",
  "observability_deps",
- "parking_lot",
+ "parking_lot 0.12.5",
  "rand 0.8.8",
  "rustc-hash",
  "schema",
@@ -3545,7 +3545,7 @@ dependencies = [
  "futures-util",
  "iox_time",
  "observability_deps",
- "parking_lot",
+ "parking_lot 0.12.5",
  "thiserror 1.0.69",
  "tokio",
  "tokio-util",
@@ -3591,7 +3591,7 @@ dependencies = [
  "futures-util",
  "num",
  "observability_deps",
- "parking_lot",
+ "parking_lot 0.12.5",
  "reqwest 0.12.28",
  "serde",
  "serde_json",
@@ -3641,7 +3641,7 @@ dependencies = [
  "object_store",
  "object_store_utils",
  "observability_deps",
- "parking_lot",
+ "parking_lot 0.12.5",
  "rustc-hash",
  "schema",
  "serde",
@@ -3689,7 +3689,7 @@ dependencies = [
  "object_store",
  "object_store_utils",
  "observability_deps",
- "parking_lot",
+ "parking_lot 0.12.5",
  "parquet",
  "parquet_file",
  "regex",
@@ -3807,7 +3807,7 @@ dependencies = [
  "hyper",
  "hyper-util",
  "iox_http_util",
- "parking_lot",
+ "parking_lot 0.12.5",
  "serde",
  "serde_urlencoded",
  "thiserror 2.0.21",
@@ -3854,7 +3854,7 @@ dependencies = [
  "metric",
  "object_store",
  "object_store_size_hinting",
- "parking_lot",
+ "parking_lot 0.12.5",
  "parquet_file",
  "query_functions",
  "regex-syntax",
@@ -3944,7 +3944,7 @@ version = "3.12.3"
 source = "git+https://github.com/influxdata/influxdb?tag=v3.12.3#51f4ac865b8670e0d3555ae992639ec05ecc334e"
 dependencies = [
  "chrono",
- "parking_lot",
+ "parking_lot 0.12.5",
  "tokio",
 ]
 
@@ -4302,6 +4302,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "lock_api"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "65d91b22da179613dcf4d6ec8349563f52a363f6849e03b00dd0a185ec4a59af"
+dependencies = [
+ "scopeguard",
+]
+
+[[package]]
 name = "log"
 version = "0.4.35"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4404,7 +4413,7 @@ name = "metric"
 version = "3.12.3"
 source = "git+https://github.com/influxdata/influxdb?tag=v3.12.3#51f4ac865b8670e0d3555ae992639ec05ecc334e"
 dependencies = [
- "parking_lot",
+ "parking_lot 0.12.5",
 ]
 
 [[package]]
@@ -4688,7 +4697,7 @@ dependencies = [
  "itertools 0.14.0",
  "md-5",
  "nix 0.30.1",
- "parking_lot",
+ "parking_lot 0.12.5",
  "percent-encoding",
  "quick-xml",
  "rand 0.9.4",
@@ -4874,8 +4883,18 @@ version = "0.12.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "93857453250e3077bd71ff98b6a65ea6621a19bb0f559a85248955ac12c45a1a"
 dependencies = [
- "lock_api",
- "parking_lot_core",
+ "lock_api 0.4.14",
+ "parking_lot_core 0.9.12",
+]
+
+[[package]]
+name = "parking_lot"
+version = "0.13.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a9cf937ca4e1d0b7578784559063422fc39ae7c5a00f02471f2614d5486fd226"
+dependencies = [
+ "lock_api 0.5.0",
+ "parking_lot_core 0.10.0",
 ]
 
 [[package]]
@@ -4887,6 +4906,18 @@ dependencies = [
  "cfg-if",
  "libc",
  "redox_syscall 0.5.18",
+ "smallvec",
+ "windows-link",
+]
+
+[[package]]
+name = "parking_lot_core"
+version = "0.10.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9cfff060068cc18aa7815010fcaf80c68c7fb9e85fc7f5c0f9bf142c21d19826"
+dependencies = [
+ "libc",
+ "redox_syscall 0.9.5",
  "smallvec",
  "windows-link",
 ]
@@ -5278,7 +5309,7 @@ dependencies = [
  "fnv",
  "lazy_static",
  "memchr",
- "parking_lot",
+ "parking_lot 0.12.5",
  "protobuf",
  "thiserror 1.0.69",
 ]
@@ -5293,7 +5324,7 @@ dependencies = [
  "fnv",
  "lazy_static",
  "memchr",
- "parking_lot",
+ "parking_lot 0.12.5",
  "thiserror 2.0.21",
 ]
 
@@ -5326,7 +5357,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "03da047801ff44bb6a4d407d4860c05fd70bb81714e6b2f3812603d5b145b042"
 dependencies = [
  "heck",
- "itertools 0.13.0",
+ "itertools 0.14.0",
  "log",
  "multimap",
  "petgraph",
@@ -5347,7 +5378,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1ad9c5423459fa2f729b8d9235fab810aa29628b171467744fc86d21460ad70d"
 dependencies = [
  "anyhow",
- "itertools 0.13.0",
+ "itertools 0.15.0",
  "proc-macro2",
  "quote",
  "syn 2.0.119",
@@ -5552,7 +5583,7 @@ dependencies = [
  "nix 0.26.4",
  "num-derive",
  "num-traits",
- "parking_lot",
+ "parking_lot 0.12.5",
  "prometheus 0.13.4",
  "prometheus-static-metric",
  "protobuf",
@@ -5717,6 +5748,15 @@ name = "redox_syscall"
 version = "0.7.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f450ad9c3b1da563fb6948a8e0fb0fb9269711c9c73d9ea1de5058c79c8d643a"
+dependencies = [
+ "bitflags 2.11.1",
+]
+
+[[package]]
+name = "redox_syscall"
+version = "0.9.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "580c875845b41ecb1564ad1ae4703044cef774145e3d7a94dc2b3fa7c97868fd"
 dependencies = [
  "bitflags 2.11.1",
 ]
@@ -6456,7 +6496,7 @@ version = "0.9.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3763264f6b73151db08c50ff20d7d8a0b8796e021cdea7ceedad07b80155fa0e"
 dependencies = [
- "lock_api",
+ "lock_api 0.4.14",
 ]
 
 [[package]]
@@ -6842,7 +6882,7 @@ dependencies = [
 
 [[package]]
 name = "taktlog"
-version = "0.1.0"
+version = "0.1.0-rc.1"
 dependencies = [
  "anyhow",
  "arrow",
@@ -6880,7 +6920,7 @@ dependencies = [
 
 [[package]]
 name = "taktlog_node"
-version = "0.1.0"
+version = "0.1.0-rc.1"
 dependencies = [
  "anyhow",
  "arrow",
@@ -6912,7 +6952,7 @@ dependencies = [
  "metric",
  "object_store",
  "openraft",
- "parking_lot",
+ "parking_lot 0.13.0",
  "parquet",
  "parquet_file",
  "raft-engine",
@@ -6938,7 +6978,7 @@ dependencies = [
 
 [[package]]
 name = "taktlog_query"
-version = "0.1.0"
+version = "0.1.0-rc.1"
 dependencies = [
  "arrow",
  "arrow-array",
@@ -6972,7 +7012,7 @@ dependencies = [
  "metric",
  "object_store",
  "observability_deps",
- "parking_lot",
+ "parking_lot 0.13.0",
  "parquet",
  "parquet_file",
  "test-log",
@@ -6984,7 +7024,7 @@ dependencies = [
 
 [[package]]
 name = "taktlog_server"
-version = "0.1.0"
+version = "0.1.0-rc.1"
 dependencies = [
  "anyhow",
  "arrow",
@@ -7273,7 +7313,7 @@ dependencies = [
  "bytes",
  "libc",
  "mio",
- "parking_lot",
+ "parking_lot 0.12.5",
  "pin-project-lite",
  "signal-hook-registry",
  "socket2",
@@ -7334,7 +7374,7 @@ version = "3.12.3"
 source = "git+https://github.com/influxdata/influxdb?tag=v3.12.3#51f4ac865b8670e0d3555ae992639ec05ecc334e"
 dependencies = [
  "metric",
- "parking_lot",
+ "parking_lot 0.12.5",
  "tokio",
 ]
 
@@ -7529,7 +7569,7 @@ version = "3.12.3"
 source = "git+https://github.com/influxdata/influxdb?tag=v3.12.3#51f4ac865b8670e0d3555ae992639ec05ecc334e"
 dependencies = [
  "chrono",
- "parking_lot",
+ "parking_lot 0.12.5",
  "rand 0.9.4",
  "tracing",
 ]
@@ -7546,7 +7586,7 @@ dependencies = [
  "http-body",
  "itertools 0.13.0",
  "metric",
- "parking_lot",
+ "parking_lot 0.12.5",
  "pin-project",
  "snafu",
  "tower",
@@ -7624,9 +7664,9 @@ dependencies = [
  "futures",
  "hashbrown 0.14.5",
  "iox_time",
- "lock_api",
+ "lock_api 0.4.14",
  "metric",
- "parking_lot",
+ "parking_lot 0.12.5",
  "pin-project",
  "sysinfo 0.38.4",
  "tokio",
@@ -8327,7 +8367,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.48.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]

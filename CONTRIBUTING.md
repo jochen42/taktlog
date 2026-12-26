@@ -10,18 +10,18 @@ You need Rust (`rust-toolchain.toml` has the version), `clang`, `cmake`, `protoc
 sudo apt-get install build-essential clang libclang-dev cmake pkg-config libssl-dev protobuf-compiler python3-dev
 ```
 
-The first build compiles DataFusion and needs approximately 25 GiB of disk space with all tests. These are the checks of a pull request:
+The commands are in the `justfile`. Install [just](https://just.systems) with `brew install just` or `sudo apt-get install just`. `just` without a name shows all recipes. The CI uses the same recipes for a pull request:
 
 ```sh
-cargo fmt --check -p taktlog -p taktlog_node
-cargo clippy -p taktlog -p taktlog_server -p taktlog_node --all-targets -- -D warnings
-cargo test -p taktlog_node
-cargo test -p taktlog_query -p taktlog_server
-cargo test -p taktlog --test e2e -- --test-threads=3
-python3 scripts/licenses.py
+just check    # format, clippy, licences
+just test     # all tests, one group after the other
 ```
 
-[AGENTS.md](AGENTS.md) has more commands, and the rules of the architecture. They are for people too. Read them before you change `crates/taktlog_node`.
+`just suite cluster a_flush` runs one test. Without `just`, copy the commands from the `justfile`: they are usual `cargo` commands.
+
+The first build compiles DataFusion and needs approximately 25 GiB of disk space with all tests.
+
+[AGENTS.md](AGENTS.md) has more about the tests, and the rules of the architecture. They are for people too. Read them before you change `crates/taktlog_node`.
 
 ## Commits and pull requests
 
@@ -59,7 +59,7 @@ The workflow needs the secret `RENOVATE_TOKEN`: a fine-grained token for this re
 A tag makes a release. The version is in `Cargo.toml`, below `[workspace.package]`:
 
 1. Change the version in a pull request, for example `chore: release 0.2.0`. Run `cargo check` so that `Cargo.lock` has it too.
-2. Do the test of a real upgrade (`writes_continue` in [AGENTS.md](AGENTS.md)).
+2. Do the test of a real upgrade: `just test-upgrade <path of the older binary>`.
 3. After the merge, make the tag on `main`: `git tag v0.2.0 && git push origin v0.2.0`.
 
 The workflow examines the version, runs all tests, builds the binaries for Linux and macOS, and makes the release with its notes. It also starts the image on both processor types, and then sends it to Docker Hub with the secret `DOCKERHUB_TOKEN`. A tag such as `v0.2.0-rc.1` gives a pre-release.

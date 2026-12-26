@@ -11,7 +11,7 @@
 ## Checklist
 
 - [ ] A test fails without this change
-- [ ] `cargo fmt` and `cargo clippy` show nothing (commands in `CONTRIBUTING.md`)
+- [ ] `just check` shows no error
 - [ ] `docs/design.md` and `docs/operations.md` agree with the new behaviour
 - [ ] A change of the log, a snapshot, a backup, or a message between nodes has a new format and a sample, or there is none
 - [ ] No data, names, or addresses of a company or a person are in the change

@@ -14,44 +14,43 @@ The user approved the design. Section 17 has the build phases and their state. `
 
 ## Commands
 
+The commands are in the `justfile`, and the CI uses the same recipes. `just` shows all of them. Change a command there, and not in a workflow or a document.
+
 ```sh
-cargo test -p taktlog_node                          # all tests of the node, approximately 4 minutes
-cargo test -p taktlog_node --test cluster a_flush   # one test
-cargo test -p taktlog_node --test log_store         # the log on disk, with simulated power cuts
-cargo test -p taktlog_node --test network           # random faults of the network
-cargo test -p taktlog_node --test past_faults       # faults of the older systems
-cargo test -p taktlog_node --test flush             # flush loop, backup, restore, wrong bucket
-cargo test -p taktlog_node --test keeper            # compaction, retention, deletion, orphans
-cargo test -p taktlog_node --test import            # import of an older bucket, from samples in tests/samples
-cargo test -p taktlog_node --test key_figures       # averages, durations, and integrals over 95 days
-TAKTLOG_STEP=1 cargo test --profile measure -p taktlog_node --test key_figures a_year -- --ignored --nocapture   # a year with 31 million rows, some minutes
-cargo test -p taktlog_node --test caches            # last-value and distinct caches in a cluster
-cargo test -p taktlog --test e2e -- --test-threads=3   # three processes of the binary: HTTP, FlightSQL, tokens, command line
-cargo test -p taktlog_server                         # the API tests
-cargo test -p taktlog_node --test upgrade           # this build reads the data of each older format
-TAKTLOG_OLD_PROGRAM=<path of an older binary> cargo test -p taktlog --test e2e writes_continue   # a real upgrade. Do it before each release
-cargo test --profile measure -p taktlog --test limits -- --ignored --nocapture --test-threads=1   # measures the default limits, needs 32 GiB and no other load
-TAKTLOG_DAMAGE_STEP=1 cargo test -p taktlog_node --test past_faults damage_in   # 100 seconds: damage at each byte of a file
-cargo test -p taktlog_node --test chaos -- --nocapture   # 1 minute of load with each kind of fault
-TAKTLOG_SCENARIO=long-chaos cargo test --profile measure -p taktlog_node --test chaos selected -- --ignored --nocapture   # also: load, history, peak
-cargo test -p taktlog_node --test overload -- --test-threads=1   # queries above the limits. Do not run other tests at the same time
-RUST_LOG=openraft=info cargo test -p taktlog_node --test members   # with log output
-cargo test -p taktlog_query                          # the tests of the query path
-cargo clippy -p taktlog -p taktlog_server -p taktlog_node --all-targets   # must show no warning
-cargo fmt -p taktlog -p taktlog_node                  # taktlog_query keeps the format of its source
+just check                        # format, clippy, licences. Must show no warning
+just fmt                          # formats the code
+just test                         # all tests of a pull request: test-node, test-faults, test-overload, test-server
+just suite cluster a_flush        # one test of a suite of the node
+RUST_LOG=openraft=info just suite members   # with log output
+just test-upgrade <older binary>  # a real upgrade. Do it before each release
+just scenario long-chaos          # a long run with faults. Also: load, history, peak
+just measure-limits               # measures the default limits, needs 32 GiB and no other load
 ```
+
+The suites of the node, for `just suite`:
+
+| Suite | Subject |
+|---|---|
+| `cluster`, `members` | Three nodes, and changes of the members |
+| `log_store` | The log on disk, with simulated power cuts |
+| `network` | Random faults of the network |
+| `past_faults` | Faults of the older systems |
+| `flush` | Flush loop, backup, restore, wrong bucket |
+| `keeper` | Compaction, retention, deletion, orphans |
+| `import` | Import of an older bucket, from samples in `tests/samples` |
+| `key_figures` | Averages, durations, and integrals over 95 days |
+| `caches` | Last-value and distinct caches in a cluster |
+| `upgrade` | This build reads the data of each older format |
+| `chaos` | 1 minute of load with each kind of fault |
+| `overload` | Queries above the limits. Use `just test-overload`, and do not run other tests at the same time |
 
 The first build compiles DataFusion and the upstream crates. `target/` then has approximately 13 GiB, and more after many changes. Measurements use the profile `measure`: the link of `release` needs 15 minutes.
 
 `tests/power_loss.rs` needs other machines with `tests/machines/agent.py`, and it stops them. Never run the agent on your computer without `AGENT_DRY_RUN=1`.
 
-The suites `chaos`, `overload`, `e2e`, and `limits` run with a provider (`TAKTLOG_PROVIDER`): `local`, `agents`, `machines`, or `gcp`. A new fault needs an implementation in `local` and in `machines`. After a change of the agent or of a suite, run it with `agents`:
+The suites `chaos`, `overload`, `e2e`, and `limits` run with a provider (`TAKTLOG_PROVIDER`): `local`, `agents`, `machines`, or `gcp`. A new fault needs an implementation in `local` and in `machines`. After a change of the agent or of a suite, run `just test-agents`.
 
-```sh
-TAKTLOG_PROVIDER=agents cargo test -p taktlog --test e2e -- --test-threads=1
-```
-
-This prints the commands of the cloud test, and creates nothing:
+All recipes use `local` or `agents`. A cloud test has no recipe, because it costs money. This prints its commands, and creates nothing:
 
 ```sh
 TAKTLOG_PROVIDER=gcp TAKTLOG_GCP_PROJECT=<project> TAKTLOG_SCENARIO=smoke,load,long-chaos,power-loss,overload,e2e,limits cargo test -p taktlog_node --test chaos selected -- --ignored --nocapture
@@ -75,7 +74,7 @@ With `TAKTLOG_GCP_CREATE=yes`, it creates machines that cost money: ask the user
 - Fill in each section of `.github/pull_request_template.md` for a pull request. Do not tick a line that you did not do.
 - Ask the user before an action that costs money, for example a test in a cloud.
 - Code from upstream is permitted. Keep its licence files and headers, and add it to `NOTICE`.
-- The licence of taktlog is MIT. A dependency must not have the GPL, the LGPL, or the AGPL. `python3 scripts/licenses.py` checks this, and makes the list of the licences for a binary. Run it after a change of the dependencies.
+- The licence of taktlog is MIT. A dependency must not have the GPL, the LGPL, or the AGPL. `just licences` checks this, and makes the list of the licences for a binary. Run it after a change of the dependencies.
 
 ## Rules of the architecture
 
