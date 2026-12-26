@@ -91,7 +91,7 @@ humantime = "2.1.0"
 hyper = "1"
 hyper-util = { version = "0.1", features = ["server-graceful"] }
 mime = "0.3.17"
-nix = { version = "0.30", features = ["signal"] }
+nix = { version = "0.32", features = ["signal"] }
 parquet = { version = "57.3.0", features = ["crc", "object_store"] }
 predicates = "3"
 prost = "0.14"
