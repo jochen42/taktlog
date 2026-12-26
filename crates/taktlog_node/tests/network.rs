@@ -1,6 +1,7 @@
 //! Writes, queries, and flushes while the network has random faults.
 
 mod common;
+mod ports;
 
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicI64, AtomicU64, Ordering};

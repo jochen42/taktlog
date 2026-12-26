@@ -3,6 +3,7 @@
 //! `cargo test --profile measure -p taktlog_node --test measure -- --ignored --nocapture`
 
 mod common;
+mod ports;
 
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};

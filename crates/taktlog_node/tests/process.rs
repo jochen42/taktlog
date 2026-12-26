@@ -1,5 +1,6 @@
 //! Three processes with TCP. A test can stop a process, continue it, or kill it.
 
+mod ports;
 mod processes;
 
 use std::thread;
