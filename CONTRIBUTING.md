@@ -39,6 +39,8 @@ We use [Conventional Commits](https://www.conventionalcommits.org): `<type>(<sco
 - An incompatible change has a `!` before the colon, and a line `BREAKING CHANGE: <text>` that says what an operator must do.
 - Write the text as an instruction and with a small first letter: `fix(import): refuse a bucket without a catalog`.
 - **The title of the pull request must have this form too.** It becomes the commit on `main`, because we squash pull requests. A check examines it.
+- `main` is protected. Each change needs a pull request, and all checks must be green.
+- [The review skill](.claude/skills/taktlog-review/SKILL.md) has the questions that a review must answer. In Claude Code, `/taktlog-review` starts it.
 - One pull request has one subject. Each correction of a fault has a test that fails without it.
 - Write code comments and documents in simple English, with short sentences.
 

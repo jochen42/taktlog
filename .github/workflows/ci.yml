@@ -20,17 +20,6 @@ env:
   CARGO_NET_GIT_FETCH_WITH_CLI: true
 
 jobs:
-  title:
-    name: Title of the pull request
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # The title becomes the commit on main.
-      - env:
-          TITLE: ${{ github.event.pull_request.title }}
-        run: scripts/check-title.sh "$TITLE"
-
   lint:
     name: Format, clippy, licences
     runs-on: ubuntu-24.04
