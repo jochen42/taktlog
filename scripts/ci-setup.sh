@@ -8,7 +8,7 @@ else
   sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
   sudo apt-get -qq update
   sudo apt-get -qq install -y build-essential clang libclang-dev cmake pkg-config libssl-dev \
-    protobuf-compiler python3-dev >/dev/null
+    protobuf-compiler python3-dev just >/dev/null
 fi
 # rust-toolchain.toml has the version.
 rustup toolchain install

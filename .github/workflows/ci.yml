@@ -32,9 +32,7 @@ jobs:
           save-if: ${{ github.ref == 'refs/heads/main' }}
       # The cache does not keep a file that the build script of this crate downloads.
       - run: rm -rf target/debug/build/iox_query_udf-* target/debug/.fingerprint/iox_query_udf-*
-      - run: cargo fmt --check -p taktlog -p taktlog_node
-      - run: cargo clippy --locked -p taktlog -p taktlog_server -p taktlog_node --all-targets -- -D warnings
-      - run: python3 scripts/licenses.py
+      - run: just check
 
   test:
     name: Test (${{ matrix.name }})
@@ -43,25 +41,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - name: node
-            run: |
-              cargo test --locked -p taktlog_node --lib --bins \
-                --test cluster --test members --test log_store --test process \
-                --test flush --test keeper --test import --test caches --test upgrade
-              cargo test --locked -p taktlog_node --test network -- --test-threads=1
-          # The machine has 4 cores. A scenario with three nodes needs all of them.
-          - name: faults
-            run: |
-              cargo test --locked -p taktlog_node --test past_faults --test queries --test key_figures -- --test-threads=2
-              cargo test --locked -p taktlog_node --test chaos -- --test-threads=1
-          - name: overload
-            run: cargo test --locked -p taktlog_node --test overload -- --test-threads=1
-          - name: server
-            run: |
-              cargo test --locked -p taktlog_query -p taktlog_server
-              cargo test --locked -p taktlog --bins
-              cargo test --locked -p taktlog --test e2e -- --test-threads=2
+        # Each name is a recipe `test-<name>` in the justfile.
+        name: [node, faults, overload, server]
     env:
       # Without optimization, the machine is too slow for the load that the tests need.
       CARGO_PROFILE_DEV_OPT_LEVEL: 1
@@ -76,4 +57,4 @@ jobs:
       - run: rm -rf target/debug/build/iox_query_udf-* target/debug/.fingerprint/iox_query_udf-*
       - run: |
           ulimit -n 65536
-          ${{ matrix.run }}
+          just test-${{ matrix.name }}
