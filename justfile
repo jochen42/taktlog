@@ -19,8 +19,9 @@ fmt:
 fmt-check:
     cargo fmt --check -p taktlog -p taktlog_node
 
-# Clippy, where a warning is an error
+# Clippy, where a warning is an error. First the binary alone: the tests give it more features
 clippy:
+    cargo clippy --locked -p taktlog -- -D warnings
     cargo clippy --locked -p taktlog -p taktlog_server -p taktlog_node --all-targets -- -D warnings
 
 # Examine the licences of the dependencies, and make THIRD_PARTY_LICENSES.txt
