@@ -6842,7 +6842,7 @@ dependencies = [
 
 [[package]]
 name = "taktlog"
-version = "0.1.0"
+version = "0.1.0-rc.1"
 dependencies = [
  "anyhow",
  "arrow",
@@ -6880,7 +6880,7 @@ dependencies = [
 
 [[package]]
 name = "taktlog_node"
-version = "0.1.0"
+version = "0.1.0-rc.1"
 dependencies = [
  "anyhow",
  "arrow",
@@ -6938,7 +6938,7 @@ dependencies = [
 
 [[package]]
 name = "taktlog_query"
-version = "0.1.0"
+version = "0.1.0-rc.1"
 dependencies = [
  "arrow",
  "arrow-array",
@@ -6984,7 +6984,7 @@ dependencies = [
 
 [[package]]
 name = "taktlog_server"
-version = "0.1.0"
+version = "0.1.0-rc.1"
 dependencies = [
  "anyhow",
  "arrow",
