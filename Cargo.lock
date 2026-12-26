@@ -6994,7 +6994,7 @@ dependencies = [
  "arrow-schema",
  "async-trait",
  "authz",
- "base64 0.21.7",
+ "base64 0.23.1",
  "bytes",
  "chrono",
  "datafusion",
