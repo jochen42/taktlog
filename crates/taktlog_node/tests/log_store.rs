@@ -5,6 +5,7 @@ use std::io;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+use std::time::{Duration, Instant};
 
 use influxdb3_catalog::catalog::Catalog;
 use object_store::memory::InMemory;
@@ -162,7 +163,13 @@ async fn a_large_entry_is_possible_and_a_purge_gives_the_space_back() {
         .await
         .unwrap()
         .unwrap();
-    let after = size(dir.path());
+    // The thread for the syncs deletes the files after it confirmed the entry.
+    let start = Instant::now();
+    let mut after = size(dir.path());
+    while after >= 256 << 10 && start.elapsed() < Duration::from_secs(10) {
+        tokio::time::sleep(Duration::from_millis(10)).await;
+        after = size(dir.path());
+    }
     println!("{before} bytes, and {after} bytes after the purge");
     assert!(before > 20 << 20 && after < 256 << 10, "{before} {after}");
 
@@ -175,10 +182,13 @@ async fn a_large_entry_is_possible_and_a_purge_gives_the_space_back() {
 }
 
 fn size(dir: &Path) -> u64 {
-    let files = std::fs::read_dir(dir).unwrap();
-    files
-        .map(|file| file.unwrap().metadata().unwrap().len())
-        .sum()
+    let size = |file: io::Result<std::fs::DirEntry>| match file.unwrap().metadata() {
+        Ok(metadata) => metadata.len(),
+        // The store deleted it after the directory was read.
+        Err(error) if error.kind() == io::ErrorKind::NotFound => 0,
+        Err(error) => panic!("{error}"),
+    };
+    std::fs::read_dir(dir).unwrap().map(size).sum()
 }
 
 /// A disk that forgets each write without a completed sync, and that can refuse a sync.
@@ -216,10 +226,10 @@ impl Handle for DiskFile {
             return Err(io::Error::other("the disk is broken"));
         }
         // A real disk needs time. Thus some writes have no sync when the power cut comes.
-        std::thread::sleep(std::time::Duration::from_millis(2));
+        std::thread::sleep(Duration::from_millis(2));
         let start = std::time::Instant::now();
         while self.disk.0.hold.load(Ordering::SeqCst) && start.elapsed().as_secs() < 2 {
-            std::thread::sleep(std::time::Duration::from_millis(1));
+            std::thread::sleep(Duration::from_millis(1));
         }
         // The lock comes first: a power cut is before the sync or after it.
         let mut durable = self.disk.0.durable.lock();
