@@ -2,6 +2,7 @@
 //! that a flush moved into files before the node had them.
 
 mod common;
+mod ports;
 
 use std::time::Duration;
 

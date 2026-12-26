@@ -2,7 +2,7 @@
 #![allow(dead_code)]
 
 use std::io::{Read, Write};
-use std::net::{SocketAddr, TcpListener, TcpStream};
+use std::net::{SocketAddr, TcpStream};
 use std::path::Path;
 use std::process::{Child, Command, Stdio};
 use std::thread;
@@ -11,6 +11,8 @@ use std::time::{Duration, Instant};
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 use tempfile::TempDir;
+
+pub use crate::ports::free_addresses;
 
 /// The same type is in `src/bin/test_node.rs`.
 #[derive(Serialize, Deserialize)]
@@ -194,13 +196,6 @@ pub fn write_until_confirmed(address: SocketAddr, value: i64) {
         assert!(start.elapsed() < Duration::from_secs(60), "{error}");
         thread::sleep(Duration::from_millis(20));
     }
-}
-
-/// Addresses of this computer that nobody uses.
-pub fn free_addresses(count: usize) -> Vec<SocketAddr> {
-    let bind = |_| TcpListener::bind("127.0.0.1:0").unwrap();
-    let listeners: Vec<_> = (0..count).map(bind).collect();
-    listeners.iter().map(|l| l.local_addr().unwrap()).collect()
 }
 
 impl Cluster {

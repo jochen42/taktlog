@@ -8,9 +8,11 @@
 
 #[path = "../../../taktlog_node/tests/machines/mod.rs"]
 mod machines;
+#[path = "../../../taktlog_node/tests/ports/mod.rs"]
+mod ports;
 
 use std::fs::File;
-use std::net::{SocketAddr, TcpListener};
+use std::net::SocketAddr;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Output, Stdio};
 use std::time::{Duration, Instant};
@@ -118,8 +120,7 @@ impl Cluster {
 
     fn new_at(fleet: Option<Fleet>, flags: &[&str]) -> Self {
         let dir = tempfile::tempdir().unwrap();
-        let listeners = [(); 6].map(|()| TcpListener::bind("127.0.0.1:0").unwrap());
-        let mut api: Vec<_> = listeners.iter().map(|l| l.local_addr().unwrap()).collect();
+        let mut api = ports::free_addresses(6);
         if let Some(fleet) = &fleet {
             let port = |add| (fleet.agents.iter()).map(move |agent| machines::port(*agent, add));
             api = port(1).chain(port(2)).collect();
