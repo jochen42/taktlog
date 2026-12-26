@@ -17,6 +17,8 @@ use std::time::{Duration, Instant};
 use processes::{Call, Status, call, leader};
 
 const TIME: Duration = Duration::from_secs(25);
+/// The load continues until it reaches the limits, but not longer than this.
+const LONGEST: Duration = Duration::from_secs(150);
 const MIB: u64 = 1 << 20;
 /// The default values of a node.
 const DEFAULT: &str = "1024,6144,7168";
@@ -72,6 +74,30 @@ fn kind(error: &str) -> String {
     ];
     let found = known.iter().find(|kind| error.contains(**kind));
     found.map_or_else(|| error.into(), ToString::to_string)
+}
+
+/// A limit that the load did not reach.
+fn missing(
+    results: &BTreeMap<String, usize>,
+    on_leader: bool,
+    limits: &str,
+) -> Option<&'static str> {
+    // On the leader, the functions often get an error before a query must be cancelled.
+    let cancelled = results.contains_key("too little memory")
+        || (on_leader && results.contains_key("for the result of a function"));
+    let exhausted = results.contains_key("Resources exhausted");
+    // With the default values, 24 clients do not reach the limit of the process. Neither does
+    // each run reach the memory of one query with them: 0 to 3 times in 10 seconds.
+    let default = limits == DEFAULT;
+    if !default && !cancelled {
+        Some("too little memory")
+    } else if !default && !exhausted {
+        Some("Resources exhausted")
+    } else if !results.contains_key("nested expressions") {
+        Some("nested expressions")
+    } else {
+        None
+    }
 }
 
 /// The limits of the memory are in MiB: for one query, to refuse a query, and to cancel one.
@@ -148,7 +174,13 @@ fn overload(on_leader: bool, limits: &str) {
                 thread::sleep(Duration::from_millis(10));
             }
         });
+        let start = Instant::now();
         thread::sleep(TIME);
+        while missing(&results.lock().unwrap(), on_leader, limits).is_some()
+            && start.elapsed() < LONGEST
+        {
+            thread::sleep(Duration::from_millis(100));
+        }
         done.store(true, Ordering::SeqCst);
     });
 
@@ -193,21 +225,7 @@ fn overload(on_leader: bool, limits: &str) {
         }
     }
     // The load must reach the limits, otherwise the test proves nothing.
-    // On the leader, the functions often get an error before a query must be cancelled.
-    let cancelled = results.contains_key("too little memory");
-    let refused = results.contains_key("for the result of a function");
-    // With the default values, 24 clients do not reach the limit of the process.
-    let default = limits == DEFAULT;
-    assert!(
-        default || cancelled || (on_leader && refused),
-        "too little memory"
-    );
-    // Neither does each run reach the memory of one query with them: 0 to 3 times in 10 seconds.
-    assert!(
-        default || results.contains_key("Resources exhausted"),
-        "Resources exhausted"
-    );
-    assert!(results.contains_key("nested expressions"));
+    assert_eq!(missing(&results, on_leader, limits), None);
 }
 
 #[test]
