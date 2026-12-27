@@ -23,6 +23,7 @@ just test                         # all tests of a pull request: test-node, test
 just suite cluster a_flush        # one test of a suite of the node
 RUST_LOG=openraft=info just suite members   # with log output
 just test-upgrade <older binary>  # a real upgrade. Do it before each release
+just test-program <binary>        # the end-to-end tests with a binary of a release
 just scenario long-chaos          # a long run with faults. Also: load, history, peak
 just measure-limits               # measures the default limits, needs 32 GiB and no other load
 ```

@@ -60,6 +60,12 @@ jobs:
           "$NAME/taktlog" --version
           tar -czf "$NAME.tar.gz" "$NAME"
           shasum -a 256 "$NAME.tar.gz" > "$NAME.tar.gz.sha256"
+          echo "PROGRAM=$NAME/taktlog" >> "$GITHUB_ENV"
+      # After the pack: the build of the tests can replace the binary in `target`.
+      - name: Test the packed binary
+        run: |
+          ulimit -n 10240
+          just test-program "$PROGRAM" measure
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ matrix.target }}
@@ -86,6 +92,7 @@ jobs:
       - run: scripts/image-context.sh context files/*.tar.gz
       - run: docker build --build-arg "TARGETARCH=${{ matrix.arch }}" -f docker/Dockerfile -t taktlog:test context
       - run: scripts/test-image.sh taktlog:test
+      - run: scripts/test-image-cluster.sh taktlog:test
 
   docker:
     name: Docker Hub

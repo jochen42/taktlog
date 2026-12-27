@@ -2,7 +2,7 @@
 # Installs what the build needs on a machine of GitHub Actions.
 set -eu
 if [ "$(uname)" = Darwin ]; then
-  brew install --quiet protobuf
+  brew install --quiet protobuf just
 else
   # The outputs of the build need more space than the machine has free.
   sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup

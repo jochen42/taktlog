@@ -6,7 +6,7 @@ use std::process::Command;
 use std::time::{Duration, Instant};
 
 use arrow_flight::sql::client::FlightSqlServiceClient;
-use cluster::{Cluster, DB, SECRET, run, taktlog, text, until};
+use cluster::{Cluster, DB, SECRET, program, run, taktlog, text, until};
 use futures::TryStreamExt;
 use reqwest::{Client, Method, StatusCode};
 use serde_json::{Value, json};
@@ -495,7 +495,7 @@ async fn with_a_certificate_the_api_answers_only_with_tls() {
 async fn without_tls_the_command_line_needs_no_certificates_of_the_system() {
     let cluster = Cluster::start(&[]).await;
     let host = format!("http://{}", cluster.api[0]);
-    let output = std::process::Command::new(env!("CARGO_BIN_EXE_taktlog"))
+    let output = std::process::Command::new(program())
         .args(["cluster", "status", "--host", &host])
         .args(["--token", &cluster.token])
         .env("SSL_CERT_FILE", cluster.path("no-file"))

@@ -71,8 +71,18 @@ fn size(dir: &Path) -> u64 {
     entries.map(size).sum()
 }
 
+/// The program of the tests: this build, or the one at the path in `TAKTLOG_PROGRAM`, for example
+/// the binary of a release.
+pub fn program() -> String {
+    let Ok(path) = std::env::var("TAKTLOG_PROGRAM") else {
+        return env!("CARGO_BIN_EXE_taktlog").into();
+    };
+    assert!(Path::new(&path).is_file(), "no program at {path:?}");
+    path
+}
+
 pub fn taktlog(args: &[&str]) -> Output {
-    let mut command = Command::new(env!("CARGO_BIN_EXE_taktlog"));
+    let mut command = Command::new(program());
     command.args(args).output().unwrap()
 }
 
@@ -116,12 +126,12 @@ pub async fn text(request: RequestBuilder) -> Answer<String> {
 impl Cluster {
     /// Makes the files and the addresses at the place that `TAKTLOG_PROVIDER` selects. No node runs.
     pub fn new(flags: &[&str]) -> Self {
-        Self::new_at(Fleet::selected(env!("CARGO_BIN_EXE_taktlog"), 3), flags)
+        Self::new_at(Fleet::selected(&program(), 3), flags)
     }
 
     /// With three agents on this computer.
     pub fn with_agents(flags: &[&str]) -> Self {
-        let fleet = Fleet::on_this_computer(env!("CARGO_BIN_EXE_taktlog"), 3);
+        let fleet = Fleet::on_this_computer(&program(), 3);
         Self::new_at(Some(fleet), flags)
     }
 
@@ -155,7 +165,7 @@ impl Cluster {
             client: http_client(),
             flags: flags.iter().map(ToString::to_string).collect(),
             prefix: None,
-            program: env!("CARGO_BIN_EXE_taktlog").into(),
+            program: program().into(),
         }
     }
 

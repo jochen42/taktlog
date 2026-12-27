@@ -61,6 +61,11 @@ suite name *args:
 test-agents:
     TAKTLOG_PROVIDER=agents cargo test --locked -p taktlog --test e2e -- --test-threads=1
 
+# The end-to-end tests with a different binary, for example the one of a release
+test-program program profile="dev":
+    "{{absolute_path(program)}}" --version
+    TAKTLOG_PROGRAM="{{absolute_path(program)}}" cargo test --locked --profile {{profile}} -p taktlog --test e2e -- --test-threads=2
+
 # A real upgrade from an older binary. Do it before each release
 test-upgrade program:
     TAKTLOG_OLD_PROGRAM="{{absolute_path(program)}}" cargo test --locked -p taktlog --test e2e writes_continue
@@ -91,3 +96,8 @@ image archive:
     scripts/image-context.sh target/image "{{archive}}"
     docker build -f docker/Dockerfile -t taktlog:test target/image
     scripts/test-image.sh taktlog:test
+    scripts/test-image-cluster.sh taktlog:test
+
+# Three containers of an image as a cluster, with the loss of a node
+test-image-cluster image:
+    scripts/test-image-cluster.sh "{{image}}"
